@@ -59,13 +59,13 @@ $$
 U_R\bar{q}_{a\alpha{}j}^{A}(t)U^{\dagger}_R=\bar{q}^A_{\alpha\beta{}j}(t)S_{\beta\alpha}(R).
 $$
 Thus, under the assumption that these tranformations act on each individual quark $q$, we get the following relation
-$$
+```math
 \begin{align*}
 U_RB^F_i(t)U^\dagger{}_R & = U_R\Phi^{ABC}_{\alpha\beta\gamma}(t)U_R^\dagger \\
 &\Rightarrow\varepsilon_{abc}(U_Rq^{A}_{a\alpha}U_{R}^{\dagger})(U_Rq^{B}_{b\beta}U_R^{\dagger})(U_Rq^{B}_{c\gamma}U_R^{\dagger}) \\
 &= \varepsilon_{abc}[S(R)q^{A}_{a\alpha}][S(R)q^{B}_{b\beta}][S(R)q^{C}_{c\gamma}].
 \end{align*}
-$$
+```
 Note that $S(R)$ is also commonly denoted as $\Gamma(R)$, and are $4\times4$ matrices with respect to each group element of $O_h^D$.
 
 Obtaining this representation matrix can be a very lengthy process for even comparatively small sets of elemental operators. The `OperatorRepresentation` class handles the generation of these representation matrices for each group element under the method `getRepresentationMatrix()`, fortunately all representation matrices can be found sufficient multiplication from representations of the generators: $C_{4y}$, $C_{4z}$, and $I_s$.
