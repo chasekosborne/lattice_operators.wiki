@@ -4,11 +4,12 @@
 
 ## Guides
 - [Single-Site Baryons at Rest](ss_baryons_at_rest)
-- [The Delta++ Baryon](delta_baryon)
+- [The $\Delta^{++}$ Baryon](delta_baryon)
 
 ## Reference
-- [QuarkField](QuarkField)
-- [GrassmannField](GrassmanField)
-- [GrassmannSymbol](GrassmannSymbol)
-- [GrassmannIndexed](GrassmannIndexed)
-
+- [`operators/grassmann.py`](grassmann)
+  - [GrassmannField](GrassmanField)
+  - [GrassmannSymbol](GrassmannSymbol)
+  - [GrassmannIndexed](GrassmannIndexed)
+- [`operators/operators.py`](operators)
+  - [QuarkField](QuarkField)
