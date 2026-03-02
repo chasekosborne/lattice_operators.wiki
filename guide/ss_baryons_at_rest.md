@@ -48,16 +48,16 @@ Once we have our elemental operator defined, we need to create an independent se
 With our list of $M_B$ elemental operators, we now need to project these operators onto the different irreducible representations of $O_h$, known as the octehedral group. The octehedral group contains a total of 48 elements (known as the *order* of said group). Because baryons are fermions, we need to work with the double cover of this group $O^{D}_{h}$, which contains 96 elements.
 
 To compute this projection, we first need to determine the representation matrices $W_{ij}$ for each transformation $R\in{}O_{h}^{D}$
-$$
+```math
 U_RB^F_i(t)U^\dagger{}_R=\sum^{M_B}_{j=1}B_j^F(t)W_{ij}(R)
-$$
+```
 where $U_R$ is a unitary operator acting on the baryon state $B_j^F$. Because these baryons are considered fermions and these quark fields are dependent only on time, our unitary operators reduce $U_R$ to spinor transofrmations $S(R)$ by the relations:
-$$
+```math
 U_Rq_{a\alpha{}j}^{A}(t)U^{\dagger}_R=S^{-1}_{\alpha\beta}(R)q^A_{\alpha\beta{}j}(t)
-$$
-$$
+```
+```math
 U_R\bar{q}_{a\alpha{}j}^{A}(t)U^{\dagger}_R=\bar{q}^A_{\alpha\beta{}j}(t)S_{\beta\alpha}(R).
-$$
+```
 Thus, under the assumption that these tranformations act on each individual quark $q$, we get the following relation
 ```math
 \begin{align*}
