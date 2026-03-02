@@ -6,12 +6,14 @@ This page contains links to comprehensive guides on getting started, alongisde d
 
 ## Guides
 1. [Constructing Baryons at Rest](ss_baryons_at_rest)
-2. [The Delta++ Baryon](delta_baryon)
+2. [The $\Delta^{++}$ Baryon](delta_baryon)
 
 ## Reference
-#### Classes
-- [QuarkField](QuarkField)
-- [GrassmanField](GrassmanField)
-- [GrassmannSymbol](GrassmannSymbol)
-- [GrassmannIndexed](GrassmannIndexed)
+#### Modules
+- [`operators/grassmann.py`](grassmann)
+  - [GrassmannField](GrassmanField)
+  - [GrassmannSymbol](GrassmannSymbol)
+  - [GrassmannIndexed](GrassmannIndexed)
+- [`operators/operators.py`](operators)
+  - [QuarkField](QuarkField)
 
