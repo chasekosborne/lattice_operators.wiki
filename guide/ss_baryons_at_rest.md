@@ -71,7 +71,6 @@ Note that $S(R)$ is also commonly denoted as $\Gamma(R)$, and are $4\times4$ mat
 Obtaining this representation matrix can be a very lengthy process for even comparatively small sets of elemental operators. The `OperatorRepresentation` class handles the generation of these representation matrices for each group element under the method `getRepresentationMatrix()`, fortunately all representation matrices can be found sufficient multiplication from representations of the generators: $C_{4y}$, $C_{4z}$, and $I_s$.
 ```python
 op_rep = OperatorRepresentation(*ops)
-
 ```
 
 
