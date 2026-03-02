@@ -5,8 +5,8 @@ This package handles the construction of hadron and two-hadron operators of defi
 This page contains links to comprehensive guides on getting started, alongisde dictionary-style references to classes and their properties
 
 ## Guides
-1. [Constructing Baryons at Rest](ss_baryons_at_rest)
-2. [The $\Delta^{++}$ Baryon](delta_baryon)
+- [Constructing Baryons at Rest](ss_baryons_at_rest)
+  - [The $\Delta^{++}$ Baryon](delta_baryon)
 
 ## Reference
 #### Modules
