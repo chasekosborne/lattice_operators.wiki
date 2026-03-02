@@ -5,13 +5,13 @@ This package handles the construction of hadron and two-hadron operators of defi
 This page contains links to comprehensive guides on getting started, alongisde dictionary-style references to classes and their properties
 
 ## Guides
-1. [Constructing Baryons at Rest](guide/ss_baryons_at_rest.md)
-2. [The \(\Delta^{++}\) Baryon](guide/delta_baryon.md)
+1. [Constructing Baryons at Rest](ss_baryons_at_rest)
+2. [The \(\Delta^{++}\) Baryon](delta_baryon)
 
 ## Reference
 #### Classes
-- [QuarkField](reference/QuarkField.md)
-- [GrassmanField](reference/GrassmanField.md)
-- [GrassmannSymbol](reference/GrassmannSymbol.md)
-- [GrassmannIndexed](reference/GrassmannIndexed.md)
+- [QuarkField](QuarkField)
+- [GrassmanField](GrassmanField)
+- [GrassmannSymbol](GrassmannSymbol)
+- [GrassmannIndexed](GrassmannIndexed)
 
