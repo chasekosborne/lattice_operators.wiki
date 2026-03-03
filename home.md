@@ -11,11 +11,11 @@ This page contains links to comprehensive guides on getting started, alongisde d
 ## Reference
 #### Modules
 - [`operators/grassmann.py`](grassmann)
-  - [GrassmannField](GrassmanField)
+  - c [GrassmannField](GrassmanField)
   - [GrassmannSymbol](GrassmannSymbol)
   - [GrassmannIndexed](GrassmannIndexed)
 - [`operators/operators.py`](operators)
-  - [QuarkField](QuarkField)
+  - c [QuarkField](QuarkField)
   - [AntiQuarkField](AntiQuarkField)
   - [ColorIdx](ColorIdx)
   - [DiracIdx](DiracIdx)
