@@ -12,7 +12,7 @@ This page contains links to comprehensive guides on getting started, alongisde d
 #### Modules
 - [`operators/grassmann.py`](grassmann)
   - c [GrassmannField](GrassmanField)
-  - [GrassmannSymbol](GrassmannSymbol)
+  - c [GrassmannSymbol](GrassmannSymbol)
   - [GrassmannIndexed](GrassmannIndexed)
 - [`operators/operators.py`](operators)
   - c [QuarkField](QuarkField)
