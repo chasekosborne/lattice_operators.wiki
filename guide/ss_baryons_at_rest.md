@@ -23,7 +23,7 @@ $$
 
 where $t$ is time, $\mathbf{p}$ is the momentum, $\mathbf{x}$ is the position at a given lattice site, $q_{a\alpha}$ are the quark fields (denoted by color $a$ and dirac index $\alpha$), and $\varepsilon_{ijk}$ is the Levi-Civita symbol. Since we are dealing with stationary baryons for now, our elemental operators can be simplified to $\Phi^{ABC}_{\alpha\beta\gamma}(t)$. In some cases, these elemental operators are writeen as $B^F_i$.
 
-Constituent quark fields $q_{a\alpha}$ can be created using the constructor `QuarkField.create()`, which we pass any string to denote the flavor. Since the `QuarkField` class is just a handle, we need to explicitly define the color $a$ using the `ColorIdx` constructor and the dirac index $\alpha$ using the `DiracIdx` constructor.
+Constituent quark fields $q_{a\alpha}$ can be created using the constructor `QuarkField.create()`, which we pass any string to denote the flavor. Since the [`QuarkField`](QuarkField) class is just a handle, we need to explicitly define the color $a$ using the [`ColorIdx`](ColorIdx) constructor and the dirac index $\alpha$ using the [`DiracIdx`](DiracIdx) constructor.
 
 Thus, a generic construction of an elemental operator might look something like:
 ```python

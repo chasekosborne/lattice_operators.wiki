@@ -34,7 +34,7 @@ Note that a `name` and `shape` must be provided to construct a Grassmann tensor/
 `is_commutative` - `False` by default, forces anticommutativity, subject to be removed in subsequent updates.
 
 ## Member Functions
-`_check_symbolic_index_(self, index)`  - Checks if the indices of the field are of type `Sympy` `Symbol` and returns an object of type `GrassmannIndexed` if `True`.
+`_check_symbolic_index_(self, index)`  - Checks if the indices of the field are of type `Sympy` `Symbol` and returns an object of type [`GrassmannIndexed`](GrassmannIndexed) if `True`.
 
 `transformRight(self, matrix, index=0)` - Transforms field with respect to `matrix` at the chosen index/axis (defined by 'index') via matrix-vector multiplication
 

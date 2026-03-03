@@ -16,4 +16,12 @@ This page contains links to comprehensive guides on getting started, alongisde d
   - [GrassmannIndexed](GrassmannIndexed)
 - [`operators/operators.py`](operators)
   - [QuarkField](QuarkField)
+  - [AntiQuarkField](AntiQuarkField)
+  - [ColorIdx](ColorIdx)
+  - [DiracIdx](DiracIdx)
+  - [OperatorRepresentation](OperatorRepresentation)
+  - [OperatorBasis](OperatorBasis)
+  - [Operator](Operator)
+  - [OperatorMul](OperatorMul)
+  - [OperatorAdd](OperatorAdd)
 

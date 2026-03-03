@@ -1,0 +1,38 @@
+# `OperatorAdd`
+Defined in `operators/operators.py`.
+
+```python
+class OperatorAdd:
+  def __init__(self, *operators):
+    # Operators must have same momentum and particle type (bosonic/fermionic)
+```
+
+`OperatorAdd` represents a linear combination of operators with the same total momentum and particle type. It is produced when adding [`Operator`](Operator) or [`OperatorMul`](OperatorMul) objects. Fermionic and bosonic operators cannot be mixed.
+
+If given a single operator, `OperatorAdd(*ops)` returns that operator; if given none, it returns `S.Zero`.
+
+## Properties
+
+`operators` - The set of operators in the sum.
+
+`momentum` - Total momentum (same for all terms).
+
+`bosonic` - `True` if all operators are bosonic.
+
+`fermionic` - `True` if all operators are fermionic.
+
+`coefficients` - Dictionary mapping Grassmann terms to their total coefficients.
+
+## Member Functions
+
+`getTerms(self)` - Returns the union of Grassmann monomials from all operators.
+
+`projectMomentum(self, *momenta)` - Returns a new `OperatorAdd` with each operator projected onto the given momenta.
+
+`rotate(self, element)` - Returns a new `OperatorAdd` with each operator rotated by the little-group element.
+
+## Arithmetic
+
+- `OperatorAdd + Operator` - Appends the operator to the sum.
+- `OperatorAdd + OperatorAdd` - Merges the two sums.
+- `OperatorAdd * scalar` - Scalar multiplication (each term multiplied).
