@@ -10,7 +10,3 @@ class GrassmannIndexed(Indexed):
 
 ## Member Types
 `is_commutative` - `False` by default, indicating that expressions built from `GrassmannIndexed` objects are non-commutative.
-
-## Member Functions
-Inherits all member functions from SymPy's `Indexed` class without additional methods defined in this module.
-
