@@ -10,6 +10,7 @@ class Operator:
 
 `Operator` wraps a hadron operator expression (built from indexed [`QuarkField`](QuarkField) or [`AntiQuarkField`](AntiQuarkField) objects) with optional momentum. It supports simplification, rotation under little-group elements, addition with compatible operators, and multiplication with scalars or other operators.
 
+> [!NOTE]
 Operators with free (uncontracted) indices are not yet supported.
 
 ## Member Types
@@ -38,8 +39,10 @@ Operators with free (uncontracted) indices are not yet supported.
 
 `rotate(self, element)` - Returns a new `Operator` rotated by the little-group element.
 
-## Arithmetic
+### Arithmetic
 
-- `Operator + Operator` - Addition (requires same momentum and number of quarks).
-- `Operator * Operator` - Yields [`OperatorMul`](OperatorMul).
-- `Operator * scalar` - Scalar multiplication.
+`Operator + Operator` - Addition (requires same momentum and number of quarks).
+
+`Operator * Operator` - Yields [`OperatorMul`](OperatorMul).
+
+`Operator * scalar` - Scalar multiplication.
