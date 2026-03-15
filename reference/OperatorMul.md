@@ -36,11 +36,3 @@ If given a single operator, `OperatorMul(*ops)` returns that operator; if given 
 `projectMomentum(self, *momenta)` - Returns a new `OperatorMul` with the given momenta assigned to each factor.
 
 `rotate(self, element)` - Returns a new `OperatorMul` with each factor rotated by the little-group element.
-
-### Arithmetic
-
-`Operator + Operator` - Addition (requires same momentum and number of quarks).
-
-`Operator * Operator` - Yields [`OperatorMul`](OperatorMul).
-
-`Operator * scalar` - Scalar multiplication.
