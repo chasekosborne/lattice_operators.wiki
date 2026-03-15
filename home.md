@@ -21,7 +21,7 @@ This page contains links to comprehensive guides on getting started, alongisde d
   - [DiracIdx](DiracIdx)
   - [OperatorRepresentation](OperatorRepresentation)
   - [OperatorBasis](OperatorBasis)
-  - c[Operator](Operator)
-  - c[OperatorMul](OperatorMul)
-  - c[OperatorAdd](OperatorAdd)
+  - [Operator](Operator)
+  - [OperatorMul](OperatorMul)
+  - [OperatorAdd](OperatorAdd)
 
