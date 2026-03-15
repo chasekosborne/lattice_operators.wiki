@@ -37,8 +37,10 @@ If given a single operator, `OperatorMul(*ops)` returns that operator; if given 
 
 `rotate(self, element)` - Returns a new `OperatorMul` with each factor rotated by the little-group element.
 
-## Arithmetic
+### Arithmetic
 
-- `OperatorMul + OperatorMul` - Yields [`OperatorAdd`](OperatorAdd) (requires same momentum and quark count).
-- `OperatorMul * Operator` - Appends the operator to the product.
-- `OperatorMul * scalar` - Scalar multiplication of the first factor.
+`Operator + Operator` - Addition (requires same momentum and number of quarks).
+
+`Operator * Operator` - Yields [`OperatorMul`](OperatorMul).
+
+`Operator * scalar` - Scalar multiplication.
