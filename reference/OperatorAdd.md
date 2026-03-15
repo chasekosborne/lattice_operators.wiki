@@ -31,8 +31,10 @@ If given a single operator, `OperatorAdd(*ops)` returns that operator; if given 
 
 `rotate(self, element)` - Returns a new `OperatorAdd` with each operator rotated by the little-group element.
 
-## Arithmetic
+### Arithmetic
 
-- `OperatorAdd + Operator` - Appends the operator to the sum.
-- `OperatorAdd + OperatorAdd` - Merges the two sums.
-- `OperatorAdd * scalar` - Scalar multiplication (each term multiplied).
+`Operator + Operator` - Addition (requires same momentum and number of quarks).
+
+`Operator * Operator` - Yields [`OperatorMul`](OperatorMul).
+
+`Operator * scalar` - Scalar multiplication.
