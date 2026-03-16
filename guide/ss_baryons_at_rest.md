@@ -72,7 +72,13 @@ Obtaining this representation matrix can be a very lengthy process for even comp
 ```python
 op_rep = OperatorRepresentation(*ops)
 ```
-
+From here this will generate a set of representation matrices for all elements of $O^D_h$. Once we've obtained this, we can then begin to project these operators onto the irreps of $O_h^D$, which we do via. the following equation
+```math
+P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R).
+```
+Here, $\lambda$ is the $n$th row of a given irrep (e.g. \Lambda{}=G_{1g},G_{2g},H_g,...) where $\Lambda$ is a given irrep, $d_{\Lambda{}}$ is the dimension of the matrix for that given irrep, $g_{O_h^D}$ is the order (or size) of the $O^D_h$ group (in the case of a single-site zero-momentum baryon this is 96).
+ 
+To start, we must generate these irreps using the [`getDiracPauliIrrepMatrices()`](OperatorRepresentation) method.
 
 
 
