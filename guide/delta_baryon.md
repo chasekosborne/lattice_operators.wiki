@@ -56,11 +56,22 @@ Then, the list of operators represents a possible operator basis, which we pass 
 ```python
 op_rep = OperatorRepresentation(*ops)
 ```
+To view a specific operator representation $W_{ij}(R)$ for a given little group element $R\in{}O^{D}_h$, we can use the [`getRepresentationMatrix()`](OperatorRepresentation) function to return a SymPy matrix corresponding to that little group element.
 
-The output of this code is:
+```python
+op_rep = OperatorRepresentation(*ops)
+c4y_mat = op_rep.getRepresentationMatrix(C4y)
+c4z_mat = op_rep.getRepresentationMatrix(C4z)
+i2_mat = op_rep.getRepresentationMatrix(Is)
 
+print("C4y:")
+pprint(c4y_mat)
+
+print("C4z:")
+pprint(c4z_mat)
+
+print("I2:")
+pprint(i2_mat)
 ```
-6 G1 + 4 G2
-```
+This prints the representation matrices for the generators of the little group $C_{4y}$, $C_{4z}$, and $I_s$, from sufficient matrix multiplications all other representation matrices can be found.
 
-which tells us that this basis contains 6 copies of the G₁ irrep and 4 copies of the G₂ irrep.
