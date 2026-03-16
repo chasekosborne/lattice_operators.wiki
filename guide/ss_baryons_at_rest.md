@@ -44,7 +44,7 @@ Once we have our elemental operator defined, we need to create an independent se
 
 *How to determine proper set of operators based on quark flavor/displacement*
 
-## Projecting onto the irreps $O^{D}_{h}$
+## Constructing matrix representations $W_{ij}(R)$
 With our list of $M_B$ elemental operators, we now need to project these operators onto the different irreducible representations of $O_h$, known as the octehedral group. The octehedral group contains a total of 48 elements (known as the *order* of said group). Because baryons are fermions, we need to work with the double cover of this group $O^{D}_{h}$, which contains 96 elements.
 
 To compute this projection, we first need to determine the representation matrices $W_{ij}$ for each transformation $R\in{}O_{h}^{D}$
@@ -72,11 +72,14 @@ Obtaining this representation matrix can be a very lengthy process for even comp
 ```python
 op_rep = OperatorRepresentation(*ops)
 ```
-From here this will generate a set of representation matrices for all elements of $O^D_h$. Once we've obtained this, we can then begin to project these operators onto the irreps of $O_h^D$, which we do via. the following equation
+From here this will generate a set of representation matrices for all elements of $O^D_h$. 
+
+## Projecting onto the irreps $O^{D}_{h}$
+Once we've obtained our representation matrices $W_{ij}(R)$, we can then begin to project these operators onto the irreps of $O_h^D$, which we do via. the following equation
 ```math
-P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R).
+P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g_{O^D_h}}\sum_{R\in{}O_h^D} \Gamma^{(\Lambda)}_{\lambda\lambda}(R)W_{ji}(R).
 ```
-Here, $\lambda$ is the $n$th row of a given irrep (e.g. \Lambda{}=G_{1g},G_{2g},H_g,...) where $\Lambda$ is a given irrep, $d_{\Lambda{}}$ is the dimension of the matrix for that given irrep, $g_{O_h^D}$ is the order (or size) of the $O^D_h$ group (in the case of a single-site zero-momentum baryon this is 96).
+Here, $\lambda$ is the row of a given irrep $\Lambda$ (e.g. $\Lambda{}=G_{1g},G_{2g},H_g,...$), $d_{\Lambda{}}$ is the dimension of the matrix for that given irrep, $g_{O_h^D}$ is the order (or size) of the $O^D_h$ group, $\Gamma{}^{(\Lambda)}_{\lambda{}\lambda{}}(R)$ is the $\lambda{}$ diagonal element of the irreducible representation matrix $\Gamma{}$.
  
 To start, we must generate these irreps using the [`getDiracPauliIrrepMatrices()`](OperatorRepresentation) method.
 
