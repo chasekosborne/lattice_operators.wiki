@@ -1,6 +1,6 @@
 # The $\Delta^{++}$ Baryon
 
-To help get started, let us go over a simple example that constructs a set of Delta-like Baryon operators with momentum $\mathbf{P} = (0, 0, 0)$ and then outputs the Little group irrep decomposition.
+To help get started, let us go over a simple example that constructs a set of Delta-like Baryon operators with momentum $\mathbf{P} = (0, 0, 0)$.
 
 
 ## Constructing a list of baryon operators
@@ -51,13 +51,10 @@ for i_int in range(4):
             ops.append(Operator(op, Momentum([0, 0, 1])))
 ```
 
-Then, the list of operators represents a possible operator basis, which we pass into the class `OperatorRepresentation`, which will determine the irrep decomposition:
+Then, the list of operators represents a possible operator basis, which we pass into the class `OperatorRepresentation`:
 
 ```python
 op_rep = OperatorRepresentation(*ops)
-
-print("\nMoving Delta:")
-print(op_rep.littleGroupContents(True, False))
 ```
 
 The output of this code is:
