@@ -1,4 +1,4 @@
-# The Single-Site $\Delta^{++}$ Baryon at Rest
+# The $\Delta^{++}$ Baryon
 
 To help get started, let us go over a simple example that constructs a set of Delta-like Baryon operators with momentum $\mathbf{P} = (0, 0, 0)$ and then outputs the Little group irrep decomposition.
 
