@@ -72,7 +72,9 @@ Obtaining this representation matrix can be a very lengthy process for even comp
 ```python
 op_rep = OperatorRepresentation(*ops)
 ```
-From here this will generate a set of representation matrices for all elements of $O^D_h$. 
+From here this will generate a set of representation matrices for all elements of $O^D_h$. From sufficient matrix multiplication of the representation matrices for these generators, all other representation matrices can be found.
+
+
 
 ## Projecting onto the irreps $O^{D}_{h}$
 Once we've obtained our representation matrices $W_{ij}(R)$, we can then begin to project these operators onto the irreps of $O_h^D$, which we do via. the following equation
