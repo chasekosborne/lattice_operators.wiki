@@ -1,6 +1,6 @@
 # The $\Delta^{++}$ Baryon
 
-To help get started, let us go over a simple example that constructs a set of Delta-like Baryon operators with momentum $\mathbf{P} = (0, 0, 0)$.
+To help get started, let us go over a simple example that constructs a set of Single-Site Delta-like Baryon operators with momentum $\mathbf{P} = (0, 0, 0)$.
 
 
 ## Constructing a list of baryon operators
