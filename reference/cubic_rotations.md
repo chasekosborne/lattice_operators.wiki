@@ -13,5 +13,5 @@ This module defines cubic-group rotations, momentum vectors, little groups, and 
 
 ## Functions
 
-This module currently does not define standalone top-level functions outside its classes.
+- None (this module does not define standalone top-level functions outside its classes).
 

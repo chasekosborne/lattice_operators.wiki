@@ -9,5 +9,5 @@ This module defines gamma-matrix representations and helper tensor objects used 
 
 ## Functions
 
-This module currently does not define standalone top-level functions outside its classes.
+- None (this module does not define standalone top-level functions outside its classes).
 

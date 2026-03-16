@@ -16,5 +16,5 @@ This module contains operator-related classes built from quark and Grassmann fie
 
 ## Functions
 
-This module currently does not define standalone top-level functions outside its classes.
+- None (this module does not define standalone top-level functions outside its classes).
 
