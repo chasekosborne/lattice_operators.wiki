@@ -59,7 +59,6 @@ op_rep = OperatorRepresentation(*ops)
 To view a specific operator representation $W_{ij}(R)$ for a given little group element $R\in{}O^{D}_h$, we can use the [`getRepresentationMatrix()`](OperatorRepresentation) function to return a SymPy matrix corresponding to that little group element.
 
 ```python
-op_rep = OperatorRepresentation(*ops)
 c4y_mat = op_rep.getRepresentationMatrix(C4y)
 c4z_mat = op_rep.getRepresentationMatrix(C4z)
 i2_mat = op_rep.getRepresentationMatrix(Is)
