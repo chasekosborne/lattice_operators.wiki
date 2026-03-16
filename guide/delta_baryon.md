@@ -72,5 +72,6 @@ pprint(c4z_mat)
 print("I2:")
 pprint(i2_mat)
 ```
-This prints the representation matrices for the generators of the little group $C_{4y}$, $C_{4z}$, and $I_s$, from sufficient matrix multiplications all other representation matrices can be found.
-
+This prints the representation matrices for the generators of the little group $C_{4y}$, $C_{4z}$, and $I_s$.
+> [!NOTE]
+From sufficient matrix multiplication of the representation matrices for these generators, all other representation matrices can be found.
