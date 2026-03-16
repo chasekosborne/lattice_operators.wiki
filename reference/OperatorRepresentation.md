@@ -10,7 +10,7 @@ class OperatorRepresentation:
     self._little_group = LittleGroup(self.basis.bosonic, self.basis.momentum)
 ```
 
-`OperatorRepresentation` wraps a set of basis operators and computes how they transform under the little group of the total momentum. It builds an [`OperatorBasis`](OperatorBasis) and uses it to obtain representation matrices and character decompositions.
+`OperatorRepresentation` wraps a set of basis operators and computes how they transform under the little group of the total momentum. It builds an [`OperatorBasis`](OperatorBasis) and uses it to obtain representation matrices, character decompositions, and projection matrices.
 
 ## Member Types
 
@@ -35,3 +35,9 @@ class OperatorRepresentation:
 `getRepresentationMatrix(self, lg_element, use_generators=True)` - Returns the representation matrix for the given little-group element.
 
 `irreducible(self, use_generators=True)` - Returns `True` if the representation is irreducible.
+
+`getDiracPauliIrrepMatrices(self)` - Returns Dirac-Pauli spinorial irrep matrices (currently `G1g` and `G1u`) keyed as `{irrep: {element: Matrix}}`, built from `SpinorRepresentation` with `GammaRep.DIRAC_PAULI`.
+
+`getProjectionMatrix(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Returns the projector matrix for irrep `irrep` and row `row` using \(P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R)\). `irrep_matrices` can be `None` (only for 1D irreps), a callable `(irrep, element) -> Matrix`, or a dictionary `{irrep: {element: Matrix}}`.
+
+`getProjectionMatrices(self, irrep_matrices=None, use_generators=True)` - Returns projectors for all little-group irreps. For 1D irreps, values are matrices; for higher-dimensional irreps, values are dictionaries `{row: projector}`.
