@@ -1,0 +1,36 @@
+# `LittleGroup`
+Defined in `operators/cubic_rotations.py`.
+
+```python
+class LittleGroup:
+  def __init__(self, bosonic, momentum=P0):
+    self._momentum = momentum
+    self._bosonic = bosonic
+```
+
+`LittleGroup` builds and queries the subgroup of cubic rotations that leaves a given [`Momentum`](Momentum) invariant. It provides access to group elements, irreps, conjugacy classes, and character values used in representation analysis.
+
+## Member Types
+
+`order` - Number of elements in the little group.
+
+`momentum` - Momentum defining the stabilizer subgroup.
+
+`bosonic` - `True` for bosonic little-group labels/irreps.
+
+`fermionic` - `True` for fermionic little-group labels/irreps.
+
+`elements` - Set of `CubicRotation` elements that stabilize the momentum.
+
+`irreps` - Allowed irrep labels for this momentum/type.
+
+`little_group` - Internal little-group key used by character tables.
+
+## Member Functions
+
+`getCharacter(self, irrep, element)` - Returns the character value for an irrep and group element.
+
+`getConjugacyClass(self, element)` - Returns the conjugacy class containing `element`.
+
+`reference_element(self, element)` - Returns the mapped reference element used for canonical table lookup.
+

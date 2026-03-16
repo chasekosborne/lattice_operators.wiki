@@ -14,3 +14,7 @@ This module contains operator-related classes built from quark and Grassmann fie
 - [OperatorMul](OperatorMul)
 - [OperatorAdd](OperatorAdd)
 
+## Functions
+
+This module currently does not define standalone top-level functions outside its classes.
+
