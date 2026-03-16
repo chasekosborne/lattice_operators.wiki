@@ -4,6 +4,8 @@ To help get started, let us go over a simple example that constructs a set of Si
 
 
 ## Constructing a list of baryon operators
+
+### Constructing initial operator list
 We start by first importing the `operator` module, `cubic_rotations` module, and the sympy package:
 
 ```python
@@ -50,7 +52,7 @@ for i_int in range(4):
             op = Delta.subs({i: i_int, j: j_int, k: k_int})
             ops.append(Operator(op, Momentum([0, 0, 1])))
 ```
-
+### Constructing representation matrices
 Then, the list of operators represents a possible operator basis, which we pass into the class `OperatorRepresentation`:
 
 ```python
@@ -75,3 +77,5 @@ pprint(i2_mat)
 This prints the representation matrices for the generators of the little group $C_{4y}$, $C_{4z}$, and $I_s$.
 > [!NOTE]
 From sufficient matrix multiplication of the representation matrices for these generators, all other representation matrices can be found.
+
+### Projecting onto the irreps of $O^D_h$
