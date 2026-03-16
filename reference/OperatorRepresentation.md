@@ -38,6 +38,10 @@ class OperatorRepresentation:
 
 `getDiracPauliIrrepMatrices(self)` - Returns Dirac-Pauli spinorial irrep matrices (currently `G1g` and `G1u`) keyed as `{irrep: {element: Matrix}}`, built from `SpinorRepresentation` with `GammaRep.DIRAC_PAULI`.
 
-`getProjectionMatrix(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Returns the projector matrix for irrep `irrep` and row `row` using \(P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R)\). `irrep_matrices` can be `None` (only for 1D irreps), a callable `(irrep, element) -> Matrix`, or a dictionary `{irrep: {element: Matrix}}`.
+`getProjectionMatrix(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Returns the projector matrix for irrep `irrep` and row `row` using 
+```math
+P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R).
+```
+`irrep_matrices` can be `None` (only for 1D irreps), a callable `(irrep, element) -> Matrix`, or a dictionary `{irrep: {element: Matrix}}`.
 
 `getProjectionMatrices(self, irrep_matrices=None, use_generators=True)` - Returns projectors for all little-group irreps. For 1D irreps, values are matrices; for higher-dimensional irreps, values are dictionaries `{row: projector}`.
