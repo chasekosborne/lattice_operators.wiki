@@ -14,7 +14,7 @@ This page contains links to comprehensive guides on getting started, alongisde d
   - [GrassmannField](GrassmanField)
   - [GrassmannSymbol](GrassmannSymbol)
   - [GrassmannIndexed](GrassmannIndexed)
-- [`operators/operators.py`](operators) — includes [`OperatorRepresentation`](OperatorRepresentation) (little-group reps and Dirac–Pauli projection APIs)
+- [`operators/operators.py`](operators)
   - [QuarkField](QuarkField)
   - [AntiQuarkField](AntiQuarkField)
   - [ColorIdx](ColorIdx)
