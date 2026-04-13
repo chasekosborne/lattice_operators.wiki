@@ -24,7 +24,7 @@ class LittleGroup:
 
 `irreps` - Allowed irrep labels for this momentum/type.
 
-`little_group` - Internal little-group key used by character tables.
+`little_group` - Short key used by character tables and irrep labels, e.g. `"Oh"`, `"C4v"`, `"C2v"`, `"C3v"`, `"CS"` (the latter for reduced momenta \((0,1,2)\) and \((1,1,2)\)).
 
 ## Member Functions
 

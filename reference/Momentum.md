@@ -31,9 +31,9 @@ class Momentum(Array):
 
 `__sub__(self, other)` - Vector subtraction.
 
-`__mul__(self, other)` - Cross product for momentum input, scalar multiplication otherwise.
+`__mul__(self, other)` - Cross product when `other` is another `Momentum`; scalar multiplication when `other` is a scalar (`self * k`).
 
-`__rmul__(self, other)` - Left scalar multiplication.
+`__truediv__(self, other)` - Component-wise integer division `self // other` per component.
 
-`__truediv__(self, other)` - Component-wise integer division.
+`__rtruediv__(self, other)` - Component-wise division helper (see `operators/cubic_rotations.py`).
 

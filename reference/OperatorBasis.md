@@ -6,8 +6,8 @@ class OperatorBasis:
   def __init__(self, *in_operators, grassmann_basis=None):
     if not in_operators:
       raise ValueError("Must provide at least one basis operator")
-    # ... all operators must have same momentum and particle type
-    self._basis = OperatorBasis(*operators, grassmann_basis=...)
+    # ... validates same momentum and bosonic/fermionic type
+    # ... optionally builds grassmann_basis from operator terms
 ```
 
 `OperatorBasis` represents a set of operators that share the same total momentum and particle type (bosonic/fermionic). It builds a Grassmann basis from the operators' terms and exposes coordinate vectors and a matrix representation for projecting onto little-group irreps.

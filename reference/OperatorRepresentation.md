@@ -10,7 +10,7 @@ class OperatorRepresentation:
     self._little_group = LittleGroup(self.basis.bosonic, self.basis.momentum)
 ```
 
-`OperatorRepresentation` wraps a set of basis operators and computes how they transform under the little group of the total momentum. It builds an [`OperatorBasis`](OperatorBasis) and uses it to obtain representation matrices, character decompositions, and projection matrices.
+`OperatorRepresentation` wraps a set of basis operators and computes how they transform under the little group of the total momentum. It builds an [`OperatorBasis`](OperatorBasis) and uses it to obtain representation matrices, character decompositions, and Little-group projection matrices using tabulated irrep matrices (see [`get_spinor_irrep_matrices`](cubic_rotations) / [`get_spinor_irrep_matrix`](cubic_rotations) in `cubic_rotations.py` for Dirac–Pauli spinor factors at rest).
 
 ## Member Types
 
@@ -34,14 +34,32 @@ class OperatorRepresentation:
 
 `getRepresentationMatrix(self, lg_element, use_generators=True)` - Returns the representation matrix for the given little-group element.
 
+`printlg(self)` - Debug helper that prints cached representation matrices.
+
 `irreducible(self, use_generators=True)` - Returns `True` if the representation is irreducible.
 
-`getDiracPauliIrrepMatrices(self)` - Returns Dirac-Pauli spinorial irrep matrices (currently `G1g` and `G1u`) keyed as `{irrep: {element: Matrix}}`, built from `SpinorRepresentation` with `GammaRep.DIRAC_PAULI`.
+`getDiracPauliIrrepMatrices(self, include_odd_parity=False)` - Returns Dirac–Pauli fermionic spinor irrep matrices for this representation’s little group, keyed as `{irrep: {element: Matrix}}`, filtered to irreps in [`little_group.irreps`](LittleGroup). Delegates to [`get_spinor_irrep_matrices`](cubic_rotations); pass `include_odd_parity=True` to include `G1u`, `G2u`, and `Hu`.
 
-`getProjectionMatrix(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Returns the projector matrix for irrep `irrep` and row `row` using 
+`getDiracPauliIrrepAccessor(self, include_odd_parity=False)` - Returns a callable `(irrep, element) -> Matrix` suitable as `irrep_matrices` in projection methods. Implemented only when the little group is `Oh` at rest; uses [`get_spinor_irrep_matrix`](cubic_rotations) under the hood.
+
+`getProjectionMatrix(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Returns the projector for irrep row `row` (1-based), using
+
 ```math
 P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R).
 ```
-`irrep_matrices` can be `None` (only for 1D irreps), a callable `(irrep, element) -> Matrix`, or a dictionary `{irrep: {element: Matrix}}`.
 
-`getProjectionMatrices(self, irrep_matrices=None, use_generators=True)` - Returns projectors for all little-group irreps. For 1D irreps, values are matrices; for higher-dimensional irreps, values are dictionaries `{row: projector}`.
+**`irrep_matrices` is required** — pass `getDiracPauliIrrepMatrices()`, `getDiracPauliIrrepAccessor()`, or a dict or callable `(irrep, element) -> Matrix`.
+
+For multi-row irreps (`d_\Lambda > 2`), the implementation may apply `complex=True` expansion so SymPy simplifies Wigner-matrix phases to rationals in the operator basis.
+
+`getRowMixingProjectionMatrix(self, irrep, target_row, source_row=1, irrep_matrices=None, use_generators=True)` - Row-mixing projector using off-diagonal irrep elements $\Gamma_{\mathrm{target},\mathrm{source}}(R)$ (partner-row / step (e) transport). For `G1g` / `G1u`, applies the internal row remap so paper row labels match the tabulated $2\times 2$ order.
+
+`getProjectionMatrices(self, irrep_matrices=None, use_generators=True)` - Returns projectors for all little-group irreps. For 1D irreps, values are matrices; for higher-dimensional irreps, values are `{row: projector}`.
+
+`getLinearlyIndependentProjectedOperators(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Applies `getProjectionMatrix` and extracts a set of linearly independent projected [`Operator`](Operator) instances from independent rows of the projector.
+
+`getLinearlyIndependentProjectedCoefficientRows(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Same as above but returns coefficient rows (basis coefficients) as matrices.
+
+`getPartnerRowCoefficientRows(self, irrep, source_rows, target_row, source_row=1, irrep_matrices=None, use_generators=True)` - Maps coefficient rows from `source_row` to `target_row` using the row-mixing projector from `getRowMixingProjectionMatrix`.
+
+`print_projected_operators_raw(self, irreps, irrep_matrices, operator_labels=None, use_generators=True)` - Prints a formatted table of projected operator combinations for the listed irreps (raw coefficient normalization).

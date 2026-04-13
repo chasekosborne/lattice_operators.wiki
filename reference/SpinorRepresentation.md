@@ -24,3 +24,5 @@ class SpinorRepresentation:
 
 `rotation(self, cubic_rotation, conjugate, double_element=False)` - Returns the spinor matrix for the requested `CubicRotation` and action type.
 
+The module singleton `spinor_representation = SpinorRepresentation()` is used when building tabulated fermionic spinor irreps; see [`get_spinor_irrep_matrix`](cubic_rotations) and [`get_spinor_irrep_matrices`](cubic_rotations) in [`cubic_rotations.py`](cubic_rotations).
+

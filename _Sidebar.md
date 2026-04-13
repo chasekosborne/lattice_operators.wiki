@@ -11,7 +11,7 @@
   - [GrassmannField](GrassmanField)
   - [GrassmannSymbol](GrassmannSymbol)
   - [GrassmannIndexed](GrassmannIndexed)
-- [`operators/operators.py`](operators)
+- [`operators/operators.py`](operators) — [`OperatorRepresentation`](OperatorRepresentation)
   - [QuarkField](QuarkField)
   - [AntiQuarkField](AntiQuarkField)
   - [ColorIdx](ColorIdx)
