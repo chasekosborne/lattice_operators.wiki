@@ -47,8 +47,8 @@ class OperatorRepresentation:
 ```math
 P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R).
 ```
-
-**`irrep_matrices` is required** — pass `getDiracPauliIrrepMatrices()`, `getDiracPauliIrrepAccessor()`, or a dict or callable `(irrep, element) -> Matrix`.
+> [!WARNING]
+> `irrep_matrices` is required, pass `getDiracPauliIrrepMatrices()`, `getDiracPauliIrrepAccessor()`, or a dict or callable `(irrep, element) -> Matrix`.
 
 For multi-row irreps (`d_\Lambda > 2`), the implementation may apply `complex=True` expansion so SymPy simplifies Wigner-matrix phases to rationals in the operator basis.
 
