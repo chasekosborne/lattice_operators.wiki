@@ -34,3 +34,5 @@ class LittleGroup:
 
 `reference_element(self, element)` - Returns the mapped reference element used for canonical table lookup.
 
+`__str__(self)` - Pretty name of the little group from the internal tables (e.g. `O_h` / `O_h^D` style strings), using [`momentum.reduced_pref`](Momentum) to select bosonic vs fermionic labels.
+

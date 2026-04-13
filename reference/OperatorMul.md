@@ -27,11 +27,13 @@ If given a single operator, `OperatorMul(*ops)` returns that operator; if given 
 
 `fermionic` - `True` if the total quark count is odd.
 
-`coefficients` - Dictionary of Grassmann-term coefficients (two-baryon case).
+`raw_terms` - Cartesian product of per-factor `getTerms()` sets (before combining into effective coefficients).
+
+`coefficients` - Dictionary of Grassmann-term coefficients for the two-baryon case (skips identical single-site terms; applies ordering/sign for distinct baryons).
 
 ## Member Functions
 
-`getTerms(self)` - Returns the set of Grassmann monomials in the product.
+`getTerms(self)` - Returns the set of Grassmann monomials in the product (keys of `coefficients`).
 
 `projectMomentum(self, *momenta)` - Returns a new `OperatorMul` with the given momenta assigned to each factor.
 

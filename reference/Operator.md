@@ -43,6 +43,8 @@ Operators with free (uncontracted) indices are not yet supported.
 
 `Operator + Operator` - Addition (requires same momentum and number of quarks).
 
-`Operator * Operator` - Yields [`OperatorMul`](OperatorMul).
+`Operator * Operator` - Yields [`OperatorMul`](OperatorMul) (at most two factors per [`OperatorMul`](OperatorMul)).
 
-`Operator * scalar` - Scalar multiplication.
+`Operator * OperatorMul` / `OperatorMul * Operator` - Extends or prepends factors within the two-factor limit.
+
+`Operator * scalar` / `scalar * Operator` - Scalar multiplication.

@@ -2,7 +2,7 @@
 
 This module defines cubic-group rotations, momentum vectors, little groups, and spinor representation machinery used by operator construction and projection routines. It also provides cached Dirac–Pauli fermionic spinor irrep matrices for \(O_h^D\) at rest (labels `G1g`, `G2g`, `Hg`, and optionally odd-parity partners `G1u`, `G2u`, `Hu`). Construction uses the global [`SpinorRepresentation`](SpinorRepresentation) for `G1` blocks, SymPy `wigner_d` for spin \(3/2\) (`Hg`/`Hu`), and projection from a reducible spin-\(5/2\) representation for `G2g`/`G2u`. Even-parity (`g`) and full (`g`+`u`) tables are cached separately so callers can avoid building odd irreps unless `include_odd_parity=True`.
 
-Little-group data include momentum patterns such as \((0,1,2)\) and \((1,1,2)\), mapped to the `CS` little group (see [`LittleGroup`](LittleGroup)).
+Little-group data include momentum patterns such as \((0,1,2)\) and \((1,1,2)\), mapped to the `CS` little group (see [`LittleGroup`](LittleGroup)). Module aliases: `P` is an alias for [`Momentum`](Momentum), and `P0 = P([0,0,0])` denotes momentum at rest.
 
 ## Classes
 

@@ -33,8 +33,8 @@ If given a single operator, `OperatorAdd(*ops)` returns that operator; if given 
 
 ### Arithmetic
 
-`Operator + Operator` - Addition (requires same momentum and number of quarks).
+`OperatorAdd + Operator`, `OperatorAdd + OperatorAdd`, `OperatorAdd + OperatorMul` - Union of terms when total momentum and particle type (bosonic vs fermionic) match.
 
-`Operator * Operator` - Yields [`OperatorMul`](OperatorMul).
+`OperatorAdd * scalar` / `scalar * OperatorAdd` - Distributes over the sum.
 
-`Operator * scalar` - Scalar multiplication.
+`OperatorAdd * Operator` / `Operator * OperatorAdd` - Distributes multiplication across terms (delegates to each summand).

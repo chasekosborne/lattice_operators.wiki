@@ -26,6 +26,8 @@ class OperatorBasis:
 
 `dimension` - Number of basis operators.
 
+`matrix` - The `dimension`×`len(grassmann_basis)` SymPy matrix whose columns are the `vector(operator)` for each basis operator (cached).
+
 ## Member Functions
 
 `vector(self, operator)` - Returns the coordinate vector of `operator` in this Grassmann basis.

@@ -22,9 +22,9 @@ class CubicRotation:
 
 ## Member Functions
 
-`inverse(self)` - Returns the inverse group element as another `CubicRotation`.
+`inverse(self)` - Returns the inverse group element as another `CubicRotation`, or `None` if the inverse matrix does not correspond to any tabulated element.
 
-`__mul__(self, other)` - Group multiplication with another `CubicRotation`, or action on a [`Momentum`](Momentum).
+`__mul__(self, other)` - Group multiplication with another `CubicRotation` (returns `None` if the product is not in the tabulated set), or action on a [`Momentum`](Momentum) (returns a new `Momentum` with the 3×3 matrix applied).
 
 `__str__(self)` - Returns a human-readable group-element label.
 
