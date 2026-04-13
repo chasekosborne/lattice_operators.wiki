@@ -79,4 +79,4 @@ This prints the representation matrices for the generators of the little group $
 From sufficient matrix multiplication of the representation matrices for these generators, all other representation matrices can be found.
 
 ### Projecting onto the irreps of $O^D_h$
-Once we've obtained a set of representation matrices, we can then begin to project them onto the irreps of 
+Once we've obtained a set of representation matrices, we can then begin to project them onto the irreps of $O^D_h$, 
