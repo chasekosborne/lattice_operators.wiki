@@ -40,9 +40,16 @@ k = DiracIdx('k')
 
 Baryon = Eijk(a,b,c) * q[a,i] * q[b,j] * q[c,k]
 ```
-Once we have our elemental operator defined, we need to create an independent set of these operators, this process is much more involved, and requires some manual work to determine this set of operators. 
+Once we have our elemental operator defined, we need to create an independent set of these operators. This process is more involved and usually starts by enforcing flavor symmetry constraints, Fermi statistics, and removing linear dependencies.
 
-*How to determine proper set of operators based on quark flavor/displacement*
+By hand, one common workflow is:
+
+1. choose a flavor structure (for example $uuu$ for $\Delta^{++}$ or $uud$ for nucleon),
+2. enumerate candidate spin-index triples $(\alpha,\beta,\gamma)$,
+3. apply symmetry/antisymmetry relations to drop redundant combinations,
+4. keep a maximal linearly independent set.
+
+The package does not guess physics constraints for you, but once a basis list is supplied it automates the heavy algebra exactly.
 
 ## Constructing matrix representations $W_{ij}(R)$
 With our list of $M_B$ elemental operators, we now need to project these operators onto the different irreducible representations of $O_h$, known as the octehedral group. The octehedral group contains a total of 48 elements (known as the *order* of said group). Because baryons are fermions, we need to work with the double cover of this group $O^{D}_{h}$, which contains 96 elements.
@@ -78,13 +85,68 @@ From here this will generate a set of representation matrices for all elements o
 > By default, only the representation matrices for the generators are saved, while all other matrices are created using matrix multiplication, this can be disabled, and can be generated manually, see [OperatorRepresentation](OperatorRepresentation) for more details.
 
 ## Projecting onto the irreps $O^{D}_{h}$
-Once we've obtained our representation matrices $W_{ij}(R)$, we can then begin to project these operators onto the irreps of $O_h^D$, which we do via. the following equation
+Once we've obtained our representation matrices $W_{ij}(R)$, we can project onto irreps of $O_h^D$ using
 ```math
-P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g_{O^D_h}}\sum_{R\in{}O_h^D} \Gamma^{(\Lambda)}_{\lambda\lambda}(R)W_{ji}(R).
+P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g_{O^D_h}}\sum_{R\in{}O_h^D}
+\Gamma^{(\Lambda)}_{\lambda\lambda}(R)^{*}\,W_{ji}(R).
 ```
 Here, $\lambda$ is the row of a given irrep $\Lambda$ (e.g. $\Lambda{}=G_{1g},G_{2g},H_g,...$), $d_{\Lambda{}}$ is the dimension of the matrix for that given irrep, $g_{O_h^D}$ is the order (or size) of the $O^D_h$ group, $\Gamma{}^{(\Lambda)}_{\lambda{}\lambda{}}(R)$ is the $\lambda{}$ diagonal element of the irreducible representation matrix $\Gamma{}$.
  
 To start, we must generate these irreps using the [`getDiracPauliIrrepMatrices()`](OperatorRepresentation) method.
 
+```python
+irrep_mats = op_rep.getDiracPauliIrrepMatrices(include_odd_parity=True)
+P_G1g_row1 = op_rep.getProjectionMatrix("G1g", row=1, irrep_matrices=irrep_mats)
+```
+
+### From projection matrix to projected operators
+
+For each irrep row $(\Lambda,\lambda)$, every nonzero row of $P^{(\Lambda,\lambda)}$ is a candidate coefficient vector
+```math
+\vec{c}^{(m)}=(c_1^{(m)},\dots,c_{M_B}^{(m)}),
+```
+which defines a projected operator
+```math
+\mathcal{O}^{(\Lambda,\lambda,m)}=\sum_{i=1}^{M_B} c_i^{(m)}\,B_i.
+```
+The number of independent operators for that $(\Lambda,\lambda)$ equals $\mathrm{rank}\,P^{(\Lambda,\lambda)}$.
+
+### Minimal-terms selection (hand intuition and code behavior)
+
+Linear algebra does not give a unique basis for the projected subspace. By hand, one usually prefers compact expressions (fewest elemental terms), because they are easier to inspect and compare with tables in the literature.
+
+The code follows the same principle:
+
+1. collect nonzero rows of $P$,
+2. add pairwise row differences when they are strictly simpler (fewer nonzero coefficients),
+3. sort candidates by simplicity,
+4. greedily pick independent rows until the rank is saturated.
+
+This is why the output can prefer a two-term difference like $N_{321}-N_{312}$ over an equivalent three-term form.
+
+## Doing it by hand vs with code
+
+### By hand (conceptual recipe)
+
+1. Build the elemental basis $B_i$.
+2. For each $R\in O_h^D$, compute transformed operators and read off $W(R)$.
+3. For each irrep $\Lambda$ and row $\lambda$, evaluate the group sum for $P^{(\Lambda,\lambda)}$.
+4. Compute the rank and extract independent row combinations.
+5. Map those coefficient rows back to linear combinations of elemental operators.
+
+### What the package accelerates
+
+- `OperatorRepresentation(*ops)`: builds and manages the basis and transformation bookkeeping.
+- `getRepresentationMatrix(R)`: computes/caches $W(R)$.
+- `getDiracPauliIrrepAccessor(...)` or `getDiracPauliIrrepMatrices(...)`: supplies $\Gamma^{(\Lambda)}(R)$.
+- `getProjectionMatrix(...)`: performs the full projection sum.
+- `getLinearlyIndependentProjectedCoefficientRows(...)` / `print_projected_operators_raw(...)`: returns compact independent projected combinations.
+
+So the physics/group-theory steps stay the same as a manual derivation; the code removes repetitive symbolic algebra and makes the construction reproducible.
+
+## Worked examples
+
+- [The Delta++ Baryon](delta_baryon)
+- [The Nucleon Baryon](nucleon_baryon)
 
 
