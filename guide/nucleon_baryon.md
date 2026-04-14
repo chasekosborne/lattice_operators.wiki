@@ -130,12 +130,12 @@ This is why nucleon outputs favor compact expressions such as two-term differenc
 For this nucleon basis, the nonzero rows of the projection matrix $P^{(G1_u,1)}$ in the
 subspace spanned by $\{N_{321},N_{312},N_{411},N_{433}\}$ are:
 
-$$
+```math
 r_1=\left(\tfrac{2}{3},-\tfrac{1}{3},-\tfrac{1}{3},0\right),\quad
 r_2=\left(-\tfrac{1}{3},\tfrac{2}{3},-\tfrac{1}{3},0\right),\quad
 r_3=\left(-\tfrac{1}{3},-\tfrac{1}{3},\tfrac{2}{3},0\right),\quad
 r_4=(0,0,0,1).
-$$
+```
 
 Equivalently, these correspond to
 $$
