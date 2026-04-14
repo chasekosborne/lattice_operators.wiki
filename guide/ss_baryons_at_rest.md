@@ -129,34 +129,34 @@ For a concrete worked example where this occurs, see [The Nucleon Baryon](nucleo
 1. **Choose an independent elemental basis** $\{B_j^F(t)\}_{j=1}^{M_B}$ transforming among itself under $O_h^D$.
 
 2. **Build representation matrices** $W(R)$ from
-   $$
+```math
    U_R\,B_i^F(t)\,U_R^\dagger=\sum_{j=1}^{M_B} B_j^F(t)\,W_{ji}(R).
-   $$
+```
 
 3. **Project row $\lambda=1$ for each irrep $\Lambda$** using
-   $$
+```math
    P_{ij}^{(\Lambda,1)}=
    \frac{d_\Lambda}{g_{O_h^D}}
    \sum_{R\in O_h^D}
    \Gamma^{(\Lambda)}_{11}(R)^{*}\,W_{ji}(R).
-   $$
+```
 
 4. **Extract $r=\mathrm{rank}(P^{(\Lambda,1)})$ independent operators**:
    if $\lambda_{ij}^{(\Lambda,1)}$ are chosen independent coefficient rows of $P^{(\Lambda,1)}$, then
-   $$
+
+```math
    B_i^{\Lambda F}(t)=\sum_{j=1}^{M_B}\lambda_{ij}^{(\Lambda,1)}\,B_j^F(t),
    \qquad i=1,\dots,r.
-   $$
-   In practice, we choose the simplest independent rows (minimal number of nonzero terms, preference for real coefficients).
+```
 
 5. **Generate partner rows $\mu>1$** from row-1 coefficients:
-   $$
+```math
    \lambda_{ik}^{(\Lambda,\mu)}=
    \sum_{j=1}^{M_B}\lambda_{ij}^{(\Lambda,1)}
    \frac{d_\Lambda}{g_{O_h^D}}
    \sum_{R\in O_h^D}\Gamma^{(\Lambda)}_{\mu 1}(R)^{*}\,W_{kj}(R),
    \qquad \mu>1.
-   $$
+```
 
 6. **(Optional parity relation step)** obtain odd-parity partners from even-parity operators with the convention used in the chosen irrep tables.
 

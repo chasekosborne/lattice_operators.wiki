@@ -7,7 +7,7 @@ This page contains links to comprehensive guides on getting started, alongisde d
 ## Guides
 - [Constructing Single-Site Baryons at Rest](ss_baryons_at_rest)
   - [The Delta++ Baryon](delta_baryon)
-  - [The Nucleon Baryon](nucleon_baryon)
+  - [The Nucleon](nucleon_baryon)
 
 ## Reference
 #### Modules
