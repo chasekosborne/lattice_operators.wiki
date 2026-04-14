@@ -127,3 +127,7 @@ This is why nucleon outputs favor compact expressions such as two-term differenc
 
 > [!NOTE]
 > `getModifiedInnerProductMatrix()` is still available as a diagnostic utility for the representation, but it is not used by the projection-selection routine.
+
+## See also
+
+- [The Delta++ Baryon](delta_baryon)

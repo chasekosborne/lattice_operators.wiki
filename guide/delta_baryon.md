@@ -1,4 +1,4 @@
-# The $\Delta^{++}$ Baryon
+git # The $\Delta^{++}$ Baryon
 
 To help get started, let us go over a simple example that constructs a set of Single-Site Delta-like Baryon operators with momentum $\mathbf{P} = (0, 0, 0)$.
 
@@ -105,3 +105,7 @@ op_rep.getLinearlyIndependentProjectedOperators(("G1g", "G1u", "Hg", "Hu"), irre
 ```
 
 Here, raw operators can be formatted and output into console using `print_projected_operators_raw()` with the same parameters as above.
+
+## See also
+
+- [The Nucleon Baryon](nucleon_baryon)

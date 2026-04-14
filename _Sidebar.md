@@ -5,6 +5,7 @@
 ## Guides
 - [Single-Site Baryons at Rest](ss_baryons_at_rest)
   - [The Delta++ Baryon](delta_baryon)
+  - [The Nucleon Baryon](nucleon_baryon)
 
 ## Reference
 - [`operators/grassmann.py`](grassmann)
