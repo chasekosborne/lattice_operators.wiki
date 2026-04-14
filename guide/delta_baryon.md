@@ -20,7 +20,8 @@ Next, we need to construct some quark fields that will be used to construct the 
 u = QuarkField.create('u')
 ```
 
-Note that the operator knows nothing of quark flavor, and the 'u' passed to `create` is just a name.
+> [!NOTE]
+> The operator knows nothing of quark flavor, and the 'u' passed to `create` is just a name.
 
 Next, we need to create some indices:
 
@@ -79,4 +80,4 @@ This prints the representation matrices for the generators of the little group $
 From sufficient matrix multiplication of the representation matrices for these generators, all other representation matrices can be found.
 
 ### Projecting onto the irreps of $O^D_h$
-Once we've obtained a set of representation matrices, we can then begin to project them onto the irreps of $O^D_h$, 
+Once we've obtained a set of representation matrices, we can then begin to project them onto the irreducible representations (or irreps for short) of $O^D_h$. We can do this one of two ways, depending on your needs, for the case of the baryon, only four irreps ($G1_g, G1_u, H_g, H_u$) are needed, the function `getDiracPauliIrrepAccessor()` is responsible for retrieving these irreps as needed, `getDiracPauliIrrepMatrices()` does the same exact thing, except build all irrep matrices once called.
