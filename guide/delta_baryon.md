@@ -103,3 +103,5 @@ Finally, we may obtain our projected operators via. the function `getLinearlyInd
 ```python
 op_rep.getLinearlyIndependentProjectedOperators(("G1g", "G1u", "Hg", "Hu"), irrep_accessor, operator_labels=op_labels)
 ```
+
+Here, raw operators can be formatted and output into console using `print_projected_operators_raw()` with the same parameters as above.
