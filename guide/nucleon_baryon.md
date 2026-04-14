@@ -1,0 +1,129 @@
+# The Nucleon Baryon
+
+This example constructs a set of single-site nucleon-like baryon operators at rest, with momentum $\mathbf{P}=(0,0,0)$, and projects them onto irreducible representations of $O_h^D$.
+
+## Constructing a list of nucleon operators
+
+### Imports
+Start by importing SymPy and the operator/rotation modules:
+
+```python
+from sympy import *
+from operators.operators import *
+from operators.cubic_rotations import *
+```
+
+### Quark fields and indices
+For a nucleon operator we use both up and down quark fields:
+
+```python
+u = QuarkField.create('u')
+d = QuarkField.create('d')
+
+a = ColorIdx('a')
+b = ColorIdx('b')
+c = ColorIdx('c')
+i = DiracIdx('i')
+j = DiracIdx('j')
+k = DiracIdx('k')
+```
+
+### Nucleon operator template
+Define the baryon operator:
+
+```python
+nucleon = Eijk(a,b,c) * (u[a,i]*u[b,j]*d[c,k] - d[a,i]*u[b,j]*u[c,k])
+```
+
+Then build the basis tuples `(alpha, beta, gamma)` and instantiate operators:
+
+```python
+nucleon_basis = []
+for alpha in range(1, 4):
+  if alpha == 1:
+    for beta in range(2):
+      nucleon_basis.append((alpha, beta, 0))
+  elif alpha == 2:
+    for gamma in range(2):
+      for beta in range(3):
+        nucleon_basis.append((alpha, beta, gamma))
+  else:
+    for gamma in range(3):
+      for beta in range(3):
+        nucleon_basis.append((alpha, beta, gamma))
+    for gamma in range(3):
+      nucleon_basis.append((alpha, 3, gamma))
+
+ops = []
+op_labels = {}
+for alpha, beta, gamma in nucleon_basis:
+  op = nucleon.subs({i: alpha, j: beta, k: gamma})
+  op_obj = Operator(op, Momentum([0,0,0]))
+  ops.append(op_obj)
+  op_labels[repr(op_obj)] = f"N_{{{alpha+1}{beta+1}{gamma+1}}}"
+```
+
+## Constructing representation matrices
+
+Create the representation object:
+
+```python
+op_rep = OperatorRepresentation(*ops)
+```
+
+You can inspect representation matrices for little-group generators:
+
+```python
+c4y_mat = op_rep.getRepresentationMatrix(C4y)
+c4z_mat = op_rep.getRepresentationMatrix(C4z)
+i2_mat = op_rep.getRepresentationMatrix(Is)
+
+print("C4y:")
+pprint(c4y_mat)
+print("C4z:")
+pprint(c4z_mat)
+print("I2:")
+pprint(i2_mat)
+```
+
+## Projecting onto irreps of $O_h^D$
+
+For rest-frame baryons, use Dirac-Pauli tabulated irrep matrices with odd parity included:
+
+```python
+irrep_accessor = op_rep.getDiracPauliIrrepAccessor(include_odd_parity=True)
+```
+
+You can optionally inspect a projection matrix:
+
+```python
+P_G1g_row1 = op_rep.getProjectionMatrix("G1g", row=1, irrep_matrices=irrep_accessor)
+print("P_G1g_row1:")
+pprint(P_G1g_row1)
+```
+
+To print projected operators for all needed nucleon irreps:
+
+```python
+op_rep.print_projected_operators_raw(
+    ("G1g", "G1u", "Hg", "Hu"),
+    irrep_accessor,
+    operator_labels=op_labels,
+)
+```
+
+## Minimal-terms projection selection
+
+When selecting independent projected operators from a projection row, the code prefers combinations with fewer nonzero terms.
+
+Concretely, it:
+
+1. starts from nonzero rows of the projection matrix $P^{(\Lambda,\mu)}$,
+2. augments candidates with pairwise row differences when that difference is strictly simpler (fewer nonzero coefficients),
+3. sorts candidates by simplicity (real first, then minimal support),
+4. greedily selects linearly independent rows until the projection rank is reached.
+
+This is why nucleon outputs favor compact expressions such as two-term differences (for example in $G1_u$) instead of longer equivalent three-term forms.
+
+> [!NOTE]
+> `getModifiedInnerProductMatrix()` is still available as a diagnostic utility for the representation, but it is not used by the projection-selection routine.
