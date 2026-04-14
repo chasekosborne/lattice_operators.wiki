@@ -80,4 +80,28 @@ This prints the representation matrices for the generators of the little group $
 From sufficient matrix multiplication of the representation matrices for these generators, all other representation matrices can be found.
 
 ### Projecting onto the irreps of $O^D_h$
-Once we've obtained a set of representation matrices, we can then begin to project them onto the irreducible representations (or irreps for short) of $O^D_h$. We can do this one of two ways, depending on your needs, for the case of the baryon, only four irreps ($G1_g, G1_u, H_g, H_u$) are needed, the function `getDiracPauliIrrepAccessor()` is responsible for retrieving these irreps as needed. The method `getDiracPauliIrrepMatrices()` does the same exact thing, except build all irrep matrices on first call.
+Once we've obtained a set of representation matrices, we can then begin to project them onto the irreducible representations (or irreps for short) of $O^D_h$. We can do this one of two ways: 
+```python
+irrep_accessor = op_rep.getDiracPauliIrrepAccessor(include_odd_parity = True)
+```
+or
+```python
+irrep_accessor = op_rep.getDiracPauliIrrepMatrices(include_odd_parity = True)
+```
+for the case of the baryon, only four irreps ($G1_g, G1_u, H_g, H_u$) are needed, the function `getDiracPauliIrrepAccessor()` is responsible for retrieving these irreps as needed. The method `getDiracPauliIrrepMatrices()` does the same exact thing, except build all irrep matrices on first call.
+
+Now that we have a way to obtain these irreducible representations we can create projection matrices for a selected irrep and row. Below is an example of the creation of the projection matrices for $G1_g$ row 1, and $H_g$ row 1:
+
+```python
+P_G1g_row1 = op_rep.getProjectionMatrix("G1g", row=1, irrep_matrices=irrep_accessor)
+P_Hg_row1 = op_rep.getProjectionMatrix("Hg", row=1, irrep_matrices=irrep_accessor)
+```
+
+> [!NOTE]
+> This step is not required, projection matrices are a sanity check, those interested in only the resulting operators can avoid the above code
+
+Finally, we may obtain our projected operators via. the function `getLinearlyIndependentProjectedOperators()`
+
+```python
+op_rep.getLinearlyIndependentProjectedOperators(("G1g", "G1u", "Hg", "Hu"), irrep_accessor, operator_labels=op_labels)
+```
