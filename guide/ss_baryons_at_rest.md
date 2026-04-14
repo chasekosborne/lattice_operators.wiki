@@ -149,8 +149,6 @@ For a concrete worked example where this occurs, see [The Nucleon Baryon](nucleo
    \qquad i=1,\dots,r.
 ```
 
-   In practice, we choose the simplest independent rows (minimal number of nonzero terms, preference for real coefficients).
-
 5. **Generate partner rows $\mu>1$** from row-1 coefficients:
 ```math
    \lambda_{ik}^{(\Lambda,\mu)}=
