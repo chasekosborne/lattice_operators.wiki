@@ -129,9 +129,9 @@ For a concrete worked example where this occurs, see [The Nucleon Baryon](nucleo
 1. **Choose an independent elemental basis** $\{B_j^F(t)\}_{j=1}^{M_B}$ transforming among itself under $O_h^D$.
 
 2. **Build representation matrices** $W(R)$ from
-   $$
+```math
    U_R\,B_i^F(t)\,U_R^\dagger=\sum_{j=1}^{M_B} B_j^F(t)\,W_{ji}(R).
-   $$
+```
 
 3. **Project row $\lambda=1$ for each irrep $\Lambda$** using
 ```math
