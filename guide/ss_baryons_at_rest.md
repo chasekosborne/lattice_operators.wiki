@@ -75,7 +75,7 @@ op_rep = OperatorRepresentation(*ops)
 From here this will generate a set of representation matrices for all elements of $O^D_h$. From sufficient matrix multiplication of the representation matrices for these generators, all other representation matrices can be found.
 
 > [!NOTE]
-> By default, only the representation matrices for the generators are saved, while all other matrices are created using matrix multiplication of, this can be disabled, and can be generated manually, see [OperatorRepresentation](OperatorRepresentation) for more details.
+> By default, only the representation matrices for the generators are saved, while all other matrices are created using matrix multiplication, this can be disabled, and can be generated manually, see [OperatorRepresentation](OperatorRepresentation) for more details.
 
 ## Projecting onto the irreps $O^{D}_{h}$
 Once we've obtained our representation matrices $W_{ij}(R)$, we can then begin to project these operators onto the irreps of $O_h^D$, which we do via. the following equation
