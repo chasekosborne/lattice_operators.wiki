@@ -138,12 +138,12 @@ r_4=(0,0,0,1).
 ```
 
 Equivalently, these correspond to
-$$
+```math
 \tfrac{1}{3}(2N_{321}-N_{312}-N_{411}),\quad
 \tfrac{1}{3}(-N_{321}+2N_{312}-N_{411}),\quad
 \tfrac{1}{3}(-N_{321}-N_{312}+2N_{411}),\quad
 N_{433}.
-$$
+```
 
 The rank is $3$, so we need 3 independent coefficient rows. One is immediately the
 single-term row $N_{433}$. For the remaining two, minimal-term selection compares
