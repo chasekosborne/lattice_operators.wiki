@@ -1,4 +1,4 @@
-# The Nucleon Baryon
+# The Nucleon
 
 This example constructs a set of single-site nucleon-like baryon operators at rest, with momentum $\mathbf{P}=(0,0,0)$, and projects them onto irreducible representations of $O_h^D$.
 
