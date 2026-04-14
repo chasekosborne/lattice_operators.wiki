@@ -111,7 +111,7 @@ which defines a projected operator
 ```
 The number of independent operators for that $(\Lambda,\lambda)$ equals $\mathrm{rank}\,P^{(\Lambda,\lambda)}$.
 
-### Minimal-terms selection (hand intuition and code behavior)
+### Minimal-terms selection
 
 Linear algebra does not give a unique basis for the projected subspace. By hand, one usually prefers compact expressions (fewest elemental terms), because they are easier to inspect and compare with tables in the literature.
 
@@ -122,25 +122,50 @@ The code follows the same principle:
 3. sort candidates by simplicity,
 4. greedily pick independent rows until the rank is saturated.
 
-This is why the output can prefer a two-term difference like $N_{321}-N_{312}$ over an equivalent three-term form.
+For a concrete worked example where this occurs, see [The Nucleon Baryon](nucleon_baryon).
 
-## Doing it by hand vs with code
+## Summary
 
-### By hand (conceptual recipe)
+1. **Choose an independent elemental basis** $\{B_j^F(t)\}_{j=1}^{M_B}$ transforming among itself under $O_h^D$.
 
-1. Build the elemental basis $B_i$.
-2. For each $R\in O_h^D$, compute transformed operators and read off $W(R)$.
-3. For each irrep $\Lambda$ and row $\lambda$, evaluate the group sum for $P^{(\Lambda,\lambda)}$.
-4. Compute the rank and extract independent row combinations.
-5. Map those coefficient rows back to linear combinations of elemental operators.
+2. **Build representation matrices** $W(R)$ from
+   $$
+   U_R\,B_i^F(t)\,U_R^\dagger=\sum_{j=1}^{M_B} B_j^F(t)\,W_{ji}(R).
+   $$
 
-### What the package accelerates
+3. **Project row $\lambda=1$ for each irrep $\Lambda$** using
+   $$
+   P_{ij}^{(\Lambda,1)}=
+   \frac{d_\Lambda}{g_{O_h^D}}
+   \sum_{R\in O_h^D}
+   \Gamma^{(\Lambda)}_{11}(R)^{*}\,W_{ji}(R).
+   $$
+
+4. **Extract $r=\mathrm{rank}(P^{(\Lambda,1)})$ independent operators**:
+   if $\lambda_{ij}^{(\Lambda,1)}$ are chosen independent coefficient rows of $P^{(\Lambda,1)}$, then
+   $$
+   B_i^{\Lambda F}(t)=\sum_{j=1}^{M_B}\lambda_{ij}^{(\Lambda,1)}\,B_j^F(t),
+   \qquad i=1,\dots,r.
+   $$
+   In practice, we choose the simplest independent rows (minimal number of nonzero terms, preference for real coefficients).
+
+5. **Generate partner rows $\mu>1$** from row-1 coefficients:
+   $$
+   \lambda_{ik}^{(\Lambda,\mu)}=
+   \sum_{j=1}^{M_B}\lambda_{ij}^{(\Lambda,1)}
+   \frac{d_\Lambda}{g_{O_h^D}}
+   \sum_{R\in O_h^D}\Gamma^{(\Lambda)}_{\mu 1}(R)^{*}\,W_{kj}(R),
+   \qquad \mu>1.
+   $$
+
+6. **(Optional parity relation step)** obtain odd-parity partners from even-parity operators with the convention used in the chosen irrep tables.
+
+### The `lattice_operators` pipeline
 
 - `OperatorRepresentation(*ops)`: builds and manages the basis and transformation bookkeeping.
 - `getRepresentationMatrix(R)`: computes/caches $W(R)$.
 - `getDiracPauliIrrepAccessor(...)` or `getDiracPauliIrrepMatrices(...)`: supplies $\Gamma^{(\Lambda)}(R)$.
-- `getProjectionMatrix(...)`: performs the full projection sum.
-- `getLinearlyIndependentProjectedCoefficientRows(...)` / `print_projected_operators_raw(...)`: returns compact independent projected combinations.
+- `getLinearlyIndependentProjectedCoefficientRows(...)` / `print_projected_operators_raw(...)`:  performs the full projection sum and returns compact independent projected combinations.
 
 So the physics/group-theory steps stay the same as a manual derivation; the code removes repetitive symbolic algebra and makes the construction reproducible.
 
