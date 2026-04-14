@@ -125,6 +125,59 @@ Concretely, it:
 
 This is why nucleon outputs favor compact expressions such as two-term differences (for example in $G1_u$) instead of longer equivalent three-term forms.
 
+### Concrete worked example: $G1_u$ (row 1)
+
+For this nucleon basis, the nonzero rows of the projection matrix $P^{(G1_u,1)}$ in the
+subspace spanned by $\{N_{321},N_{312},N_{411},N_{433}\}$ are:
+
+$$
+r_1=\left(\tfrac{2}{3},-\tfrac{1}{3},-\tfrac{1}{3},0\right),\quad
+r_2=\left(-\tfrac{1}{3},\tfrac{2}{3},-\tfrac{1}{3},0\right),\quad
+r_3=\left(-\tfrac{1}{3},-\tfrac{1}{3},\tfrac{2}{3},0\right),\quad
+r_4=(0,0,0,1).
+$$
+
+Equivalently, these correspond to
+$$
+\tfrac{1}{3}(2N_{321}-N_{312}-N_{411}),\quad
+\tfrac{1}{3}(-N_{321}+2N_{312}-N_{411}),\quad
+\tfrac{1}{3}(-N_{321}-N_{312}+2N_{411}),\quad
+N_{433}.
+$$
+
+The rank is $3$, so we need 3 independent coefficient rows. One is immediately the
+single-term row $N_{433}$. For the remaining two, minimal-term selection compares
+pairwise differences:
+
+$$
+r_1-r_2=(1,-1,0,0)\;\Rightarrow\;N_{321}-N_{312},
+$$
+$$
+r_2-r_3=(0,1,-1,0)\;\Rightarrow\;N_{312}-N_{411},
+$$
+$$
+r_1-r_3=(1,0,-1,0)\;\Rightarrow\;N_{321}-N_{411}.
+$$
+
+All three are valid two-term candidates. After sorting by simplicity and taking the first
+independent rows, the code picks:
+
+$$
+N_{433},\qquad N_{321}-N_{312},\qquad N_{312}-N_{411},
+$$
+
+which is the compact $G1_u$ output shown by `print_projected_operators_raw(...)`.
+
+If you want to inspect these raw rows directly, a quick debugging pattern is:
+
+```python
+P = op_rep.getProjectionMatrix("G1u", row=1, irrep_matrices=irrep_accessor)
+for i in range(P.rows):
+    row = [simplify(x) for x in P.row(i)]
+    if any(x != 0 for x in row):
+        print(i, row)
+```
+
 > [!NOTE]
 > `getModifiedInnerProductMatrix()` is still available as a diagnostic utility for the representation, but it is not used by the projection-selection routine.
 
