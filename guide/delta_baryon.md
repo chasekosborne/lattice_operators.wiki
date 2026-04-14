@@ -1,5 +1,3 @@
-git # The $\Delta^{++}$ Baryon
-
 To help get started, let us go over a simple example that constructs a set of Single-Site Delta-like Baryon operators with momentum $\mathbf{P} = (0, 0, 0)$.
 
 
