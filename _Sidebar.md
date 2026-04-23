@@ -6,6 +6,7 @@
 - [Single-Site Baryons at Rest](ss_baryons_at_rest)
   - [The Delta++ Baryon](delta_baryon)
   - [The Nucleon](nucleon_baryon)
+- [Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)
 
 ## Reference
 - [`operators/grassmann.py`](grassmann)

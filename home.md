@@ -8,6 +8,7 @@ This page contains links to comprehensive guides on getting started, alongisde d
 - [Constructing Single-Site Baryons at Rest](ss_baryons_at_rest)
   - [The Delta++ Baryon](delta_baryon)
   - [The Nucleon](nucleon_baryon)
+- [Constructing Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)
 
 ## Reference
 #### Modules
