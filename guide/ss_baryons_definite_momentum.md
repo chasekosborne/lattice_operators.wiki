@@ -1,90 +1,73 @@
 # Single-Site Baryons with Definite Momentum
 
-This guide shows how to construct single-site baryon operators at nonzero momentum, using `examples/single-site-moving/delta_baryon_p001.py` as a worked example.
+This page presents the moving-frame construction at the level of the underlying group theory and then maps each mathematical step to the `lattice_operators` API. For a concrete implementation, see the worked example [Delta Baryon at Momentum (0,0,1)](delta_baryon_p001).
 
-The main change from the rest-frame workflow is that the operator basis is built at a reference momentum $\mathbf{P}_{\mathrm{ref}} \neq 0$, and projections are performed onto irreps of the corresponding little group of that momentum.
+The discussion follows the construction summarized in Section 6.2 of your spectroscopy notes (`spectroscopy.pdf`), especially Eqs. (6.47), (6.51), (6.52), and (6.53).
 
-## Worked example: $\Delta$-like operators at $\mathbf{P}_{\mathrm{ref}}=(0,0,1)$
+## Motivation and setup
 
-### 1) Build a momentum-fixed elemental basis
+For moving hadrons, operators are classified by irreps of the little group of a chosen reference momentum direction $\mathbf{p}_{\mathrm{ref}}$, not by the full rest-frame $O_h^D$ labels.
 
-```python
-from sympy import *
-from operators.operators import *
-from operators.cubic_rotations import *
+For single-site baryons, the elemental three-quark operator with definite momentum is
 
-P_ref = Momentum([0, 0, 1])
-u = QuarkField.create('u')
-
-a = ColorIdx('a')
-b = ColorIdx('b')
-c = ColorIdx('c')
-i = DiracIdx('i')
-j = DiracIdx('j')
-k = DiracIdx('k')
-
-delta = Eijk(a, b, c) * u[a, i] * u[b, j] * u[c, k]
-
-ops = list()
-op_labels = dict()
-for i_int in range(4):
-  for j_int in range(i_int, 4):
-    for k_int in range(j_int, 4):
-      op = delta.subs({i: i_int, j: j_int, k: k_int})
-      op_obj = Operator(op, P_ref)
-      ops.append(op_obj)
-      op_labels[repr(op_obj)] = f"Delta_{{{i_int+1}{j_int+1}{k_int+1}}}"
+```math
+\Phi^{ABC}_{\alpha\beta\gamma}(\mathbf{p}, t)
+=\sum_{\mathbf{x}} e^{-i\mathbf{p}\cdot\mathbf{x}}
+\varepsilon_{abc}\,
+q^A_{a\alpha}(\mathbf{x},t)\,
+q^B_{b\beta}(\mathbf{x},t)\,
+q^C_{c\gamma}(\mathbf{x},t),
 ```
 
-Key point: every basis element is wrapped as `Operator(op, P_ref)`, so the representation and projection steps are done at definite momentum.
+matching Eq. (6.47) in `spectroscopy.pdf`.
 
-### 2) Build the representation object
+## Reference momentum and little group
 
-```python
-op_rep = OperatorRepresentation(*ops)
+For each momentum class (on-axis, planar-diagonal, cubic-diagonal), choose a representative $\mathbf{p}_{\mathrm{ref}}$. Then:
+
+1. build operators that transform irreducibly under the little group of $\mathbf{p}_{\mathrm{ref}}$;
+2. use reference rotations to obtain operators for other momentum directions in the same class.
+
+This follows the reference-momentum strategy described around Table 6.1 and Eqs. (6.52)-(6.53) in `spectroscopy.pdf`.
+
+## Projection formula in the little group
+
+Given a basis of elemental operators $\{\Phi_i\}$ that closes under little-group transformations, projected operators are obtained by
+
+```math
+\mathcal{O}^{\Lambda\lambda}_i(t)
+=\frac{d_\Lambda}{g_{G^D}}
+\sum_{R\in G^D}
+\Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,
+U_R\,\Phi_i(t)\,U_R^\dagger,
 ```
 
-You can inspect little-group content before projecting:
+which is Eq. (6.51) in `spectroscopy.pdf`. Here:
 
-```python
-op_rep.littleGroupContents(True, False)
-```
+- $G^D$ is the double little group for $\mathbf{p}_{\mathrm{ref}}$;
+- $g_{G^D}$ is its order;
+- $\Gamma^{(\Lambda)}(R)$ are the irrep matrices;
+- $d_\Lambda$ is the irrep dimension.
 
-### 3) Choose irrep matrices and project
+## Mapping to `lattice_operators`
 
-```python
-USE_GENERATORS = False
+The implementation mirrors the same steps:
 
-irrep_accessor = op_rep.getDiracPauliIrrepAccessor(include_odd_parity=True)
+1. **Fix momentum in each elemental operator** with `Operator(op_expr, P_ref)`.
+2. **Build representation matrices** with `OperatorRepresentation(*ops)`.
+3. **Supply little-group spinor irreps** via `getDiracPauliIrrepAccessor(...)` or `getDiracPauliIrrepMatrices(...)`.
+4. **Project onto irrep rows** using `getProjectionMatrix(irrep, row=..., irrep_matrices=...)`.
+5. **Extract/print independent projected combinations** via `print_projected_operators_raw(...)` or the corresponding linear-independence helpers.
 
-P_G1_row1 = op_rep.getProjectionMatrix(
-    "G1", row=1, irrep_matrices=irrep_accessor, use_generators=USE_GENERATORS
-)
-P_G2_row1 = op_rep.getProjectionMatrix(
-    "G2", row=1, irrep_matrices=irrep_accessor, use_generators=USE_GENERATORS
-)
-```
+## Practical notes for moving baryons
 
-At nonzero momentum, the relevant irreps are little-group labels such as `G1`, `G2` (without the rest-frame `g/u` suffix convention).
+- For nonzero momentum, parity flips $\mathbf{p}\to-\mathbf{p}$, so parity is not a good quantum number at fixed $\mathbf{p}$ (as noted in Section 6.2 of `spectroscopy.pdf`).
+- In practice this is why moving-frame labels are little-group labels like `G1`, `G2`, etc., rather than rest-frame `g/u` parity pairs.
+- `getDiracPauliIrrepAccessor(...)` is usually the better default for large moving-frame scans because it computes irrep data lazily.
 
-### 4) Print projected operator combinations
+## Worked example
 
-```python
-op_rep.print_projected_operators_raw(
-    ("G1", "G2"),
-    irrep_accessor,
-    operator_labels=op_labels,
-    use_generators=USE_GENERATORS,
-)
-```
-
-This reports linearly independent projected combinations in each requested irrep channel.
-
-## Notes for practical runs
-
-- `getDiracPauliIrrepAccessor(...)` is usually preferred for moving-frame workflows because it computes irrep matrices on demand.
-- `getDiracPauliIrrepMatrices(...)` can still be useful, but it may have high up-front symbolic cost when many channels are needed.
-- `use_generators=True` may reduce repeated matrix construction work by rebuilding from generator data when available.
+- [Delta Baryon at Momentum (0,0,1)](delta_baryon_p001)
 
 ## See also
 

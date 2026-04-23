@@ -7,6 +7,7 @@
   - [The Delta++ Baryon](delta_baryon)
   - [The Nucleon](nucleon_baryon)
 - [Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)
+  - [Delta Baryon at Momentum (0,0,1)](delta_baryon_p001)
 
 ## Reference
 - [`operators/grassmann.py`](grassmann)
