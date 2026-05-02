@@ -17,8 +17,6 @@ q^B_{b\beta}(\mathbf{x},t)\,
 q^C_{c\gamma}(\mathbf{x},t),
 ```
 
-matching Eq. (6.47) in `spectroscopy.pdf`.
-
 ## Reference momentum and little group
 
 For each momentum class (on-axis, planar-diagonal, cubic-diagonal), choose a representative $\mathbf{p}_{\mathrm{ref}}$. Then:
