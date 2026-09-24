@@ -2,8 +2,6 @@
 
 This page presents the moving-frame construction at the level of the underlying group theory and then maps each mathematical step to the `lattice_operators` API. For a concrete implementation, see the worked example [Delta Baryon at Momentum (0,0,1)](delta_baryon_p001).
 
-The discussion follows the construction summarized in Section 6.2 of your spectroscopy notes (`spectroscopy.pdf`), especially Eqs. (6.47), (6.51), (6.52), and (6.53).
-
 ## Motivation and setup
 
 For moving hadrons, operators are classified by irreps of the little group of a chosen reference momentum direction $\mathbf{p}_{\mathrm{ref}}$, not by the full rest-frame $O_h^D$ labels.
@@ -19,16 +17,12 @@ q^B_{b\beta}(\mathbf{x},t)\,
 q^C_{c\gamma}(\mathbf{x},t),
 ```
 
-matching Eq. (6.47) in `spectroscopy.pdf`.
-
 ## Reference momentum and little group
 
 For each momentum class (on-axis, planar-diagonal, cubic-diagonal), choose a representative $\mathbf{p}_{\mathrm{ref}}$. Then:
 
 1. build operators that transform irreducibly under the little group of $\mathbf{p}_{\mathrm{ref}}$;
 2. use reference rotations to obtain operators for other momentum directions in the same class.
-
-This follows the reference-momentum strategy described around Table 6.1 and Eqs. (6.52)-(6.53) in `spectroscopy.pdf`.
 
 ## Projection formula in the little group
 

@@ -9,7 +9,7 @@ This page contains links to comprehensive guides on getting started, alongisde d
   - [The Delta++ Baryon](delta_baryon)
   - [The Nucleon](nucleon_baryon)
 - [Constructing Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)
-  - [Delta Baryon at Momentum (0,0,1)](delta_baryon_p001)
+  - [The Delta++ Baryon at Momentum (0,0,1)](delta_baryon_p001)
 - [Constructing Multi-Baryon Operators](multi_baryon_operators)
   - [The H-Dibaryon at Rest](h_dibaryon_rest)
   - [The H-Dibaryon with Definite Momentum](h_dibaryon_moving)
