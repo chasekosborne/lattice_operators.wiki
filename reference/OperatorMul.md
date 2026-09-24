@@ -4,10 +4,10 @@ Defined in `operators/operators.py`.
 ```python
 class OperatorMul:
   def __init__(self, *operators):
-    # 1 or 2 Operator instances; 3+ particle operators not supported
+    # one or more Operator instances (two- and multi-baryon products)
 ```
 
-`OperatorMul` represents the product of two hadron operators, e.g. a two-baryon operator. It is produced when multiplying two [`Operator`](Operator) objects. Products of three or more operators are not currently supported.
+`OperatorMul` represents the product of hadron operators, e.g. a two-baryon or three-baryon interpolator. It is produced when multiplying [`Operator`](Operator) objects, or constructed directly as `OperatorMul(op_a, op_b, op_c, ...)`.
 
 If given a single operator, `OperatorMul(*ops)` returns that operator; if given none, it returns `S.Zero`.
 
@@ -19,7 +19,7 @@ If given a single operator, `OperatorMul(*ops)` returns that operator; if given 
 
 `momentum` - Total momentum (sum of factor momenta).
 
-`number_of_operators` - Number of factors (1 or 2).
+`number_of_operators` - Number of factors.
 
 `number_of_quarks` - Total number of quarks across all factors.
 
@@ -29,12 +29,18 @@ If given a single operator, `OperatorMul(*ops)` returns that operator; if given 
 
 `raw_terms` - Cartesian product of per-factor `getTerms()` sets (before combining into effective coefficients).
 
-`coefficients` - Dictionary of Grassmann-term coefficients for the two-baryon case (skips identical single-site terms; applies ordering/sign for distinct baryons).
+`coefficients` - Dictionary of Grassmann-term coefficients for the product. Identical sub-terms vanish (Grassmann nilpotency). Distinct fermionic baryon blocks are sorted into a canonical order; the coefficient picks up $(-1)$ to the number of inversions in that permutation.
 
 ## Member Functions
 
 `getTerms(self)` - Returns the set of Grassmann monomials in the product (keys of `coefficients`).
 
-`projectMomentum(self, *momenta)` - Returns a new `OperatorMul` with the given momenta assigned to each factor.
+`projectMomentum(self, *momenta)` - Returns a new `OperatorMul` with the given momenta assigned to each factor (one momentum per factor).
 
 `rotate(self, element)` - Returns a new `OperatorMul` with each factor rotated by the little-group element.
+
+## See also
+
+- [Multi-Baryon Operators](multi_baryon_operators)
+- [`Operator`](Operator)
+- [`OperatorAdd`](OperatorAdd)

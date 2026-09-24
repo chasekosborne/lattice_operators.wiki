@@ -8,6 +8,10 @@
   - [The Nucleon](nucleon_baryon)
 - [Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)
   - [Delta Baryon at Momentum (0,0,1)](delta_baryon_p001)
+- [Multi-Baryon Operators](multi_baryon_operators)
+  - [The H-Dibaryon at Rest](h_dibaryon_rest)
+  - [The H-Dibaryon with Definite Momentum](h_dibaryon_moving)
+  - [Three-Nucleon (ppn) Operators](three_nucleon)
 
 ## Reference
 - [`operators/grassmann.py`](grassmann)
@@ -25,6 +29,8 @@
   - [Operator](Operator)
   - [OperatorMul](OperatorMul)
   - [OperatorAdd](OperatorAdd)
+- [`operators/dibaryon.py`](dibaryon)
+- [`operators/tribaryon.py`](tribaryon)
 - [`operators/cubic_rotations.py`](cubic_rotations)
   - [Angle](Angle)
   - [Axis](Axis)

@@ -1,6 +1,6 @@
 # lattice_operators
 
-This package handles the construction of hadron and two-hadron operators of definite momentum. Much of the lattice operators package is code adapted from the [following paper](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.88.014511) by Colin Morningstar et al. in hopes to make operator construction simple and straightforward.
+This package handles the construction of hadron and multi-hadron operators of definite momentum. Much of the lattice operators package is code adapted from the [following paper](https://journals.aps.org/prd/abstract/10.1103/PhysRevD.88.014511) by Colin Morningstar et al. in hopes to make operator construction simple and straightforward.
 
 This page contains links to comprehensive guides on getting started, alongisde dictionary-style references to classes and their properties.
 
@@ -10,6 +10,10 @@ This page contains links to comprehensive guides on getting started, alongisde d
   - [The Nucleon](nucleon_baryon)
 - [Constructing Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)
   - [Delta Baryon at Momentum (0,0,1)](delta_baryon_p001)
+- [Constructing Multi-Baryon Operators](multi_baryon_operators)
+  - [The H-Dibaryon at Rest](h_dibaryon_rest)
+  - [The H-Dibaryon with Definite Momentum](h_dibaryon_moving)
+  - [Three-Nucleon (ppn) Operators](three_nucleon)
 
 ## Reference
 #### Modules
@@ -27,6 +31,8 @@ This page contains links to comprehensive guides on getting started, alongisde d
   - [Operator](Operator)
   - [OperatorMul](OperatorMul)
   - [OperatorAdd](OperatorAdd)
+- [`operators/dibaryon.py`](dibaryon)
+- [`operators/tribaryon.py`](tribaryon)
 - [`operators/cubic_rotations.py`](cubic_rotations)
   - [Angle](Angle)
   - [Axis](Axis)
