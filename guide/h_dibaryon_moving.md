@@ -104,8 +104,20 @@ dib111.print_projected_operators(("A1", "A2", "E"), acc111, use_generators=True)
 
 Bosonic (and fermionic) irrep tables are stored for a reference orientation of each little group. When $\mathbf{P}_{\mathrm{tot}}$ is a rotated copy of that reference (for example $(1,0,0)$ instead of $(0,0,1)$), `getBosonicIrrepAccessor()` looks up $\Gamma^{(\Lambda)}(R)$ at the reference conjugate `little_group.reference_element(R)`. You do not need to rotate tables by hand.
 
+## Writing to HDF5
+
+Each total momentum is written to its own file:
+
+```python
+dib001.write_h5(("A1", "A2", "E"), "h_dibaryon_p001_operators.h5", irrep_matrices=acc001,
+                mode="w", use_generators=True)
+```
+
+See [Writing Operators to HDF5](hdf5_output).
+
 ## See also
 
 - [Multi-Baryon Operators](multi_baryon_operators)
+- [Writing Operators to HDF5](hdf5_output)
 - [The H-Dibaryon at Rest](h_dibaryon_rest)
 - [Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)

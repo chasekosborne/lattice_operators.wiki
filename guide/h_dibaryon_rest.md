@@ -133,8 +133,18 @@ The two independent $A_{1g}$ operators correspond (up to normalization) to (i) t
 > [!NOTE]
 > `Dibaryon` prunes linearly dependent products by default (`prune_redundant=True`) so the representation matrices stay full rank.
 
+## Writing to HDF5
+
+```python
+dib.write_h5(("A1g", "Eg"), "h_dibaryon_rest_operators.h5", irrep_matrices=acc,
+             mode="w", use_generators=True)
+```
+
+Operators are written under `/dibaryon_operators/H_LL/<irrep>_<row>/MH_<n>`, with each term listing both $\Lambda$ elementals and their momenta. See [Writing Operators to HDF5](hdf5_output).
+
 ## See also
 
 - [Multi-Baryon Operators](multi_baryon_operators)
+- [Writing Operators to HDF5](hdf5_output)
 - [The H-Dibaryon with Definite Momentum](h_dibaryon_moving)
 - [`operators/dibaryon.py`](dibaryon)

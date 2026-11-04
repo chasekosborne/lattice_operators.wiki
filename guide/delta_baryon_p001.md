@@ -79,6 +79,17 @@ op_rep.print_projected_operators_raw(
 )
 ```
 
+## Writing to HDF5
+
+```python
+from operators.hdf5_output import write_projected_operators_h5
+
+write_projected_operators_h5(op_rep, ("G1", "G2"), "delta_baryon_p001_operators.h5",
+                             irrep_matrices=irrep_accessor, mode="w")
+```
+
+The operators land under `/baryon_operators/S3+/<irrep>_<row>/SS_<n>`, with `momentum = (0, 0, 1)` and `little_group = "C4v"` stored as attributes. See [Writing Operators to HDF5](hdf5_output).
+
 ## See also
 
 - [Single-Site Baryons with Definite Momentum](ss_baryons_definite_momentum)

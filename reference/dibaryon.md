@@ -74,10 +74,11 @@ Dibaryon(
 | `get_projection_matrix(...)` | $P^{(\Lambda,\lambda)}$ |
 | `get_projected_operators(...)` | Independent projected ops |
 | `print_projected_operators(...)` | Formatted dump with labels |
+| `write_h5(irreps, filename, ...)` | Write all rows of the projected operators to HDF5 ([guide](hdf5_output)) |
 
 ### `IrrepProductDibaryon`
 
-Same projection surface as `Dibaryon`, but the basis is built from single-baryon irrep-row products via `irrep_product_basis`. Prefer this when comparing against BB coefficient tables written in that factorization.
+Same projection surface as `Dibaryon` (including `write_h5`), but the basis is built from single-baryon irrep-row products via `irrep_product_basis`. Prefer this when comparing against BB coefficient tables written in that factorization.
 
 ## See also
 

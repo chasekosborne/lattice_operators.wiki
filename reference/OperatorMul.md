@@ -7,7 +7,7 @@ class OperatorMul:
     # one or more Operator instances (two- and multi-baryon products)
 ```
 
-`OperatorMul` represents the product of hadron operators, e.g. a two-baryon or three-baryon interpolator. It is produced when multiplying [`Operator`](Operator) objects, or constructed directly as `OperatorMul(op_a, op_b, op_c, ...)`.
+`OperatorMul` represents the product of hadron operators, e.g. a two-baryon, three-baryon, or meson–meson interpolator. It is produced when multiplying [`Operator`](Operator) objects, or constructed directly as `OperatorMul(op_a, op_b, op_c, ...)`.
 
 If given a single operator, `OperatorMul(*ops)` returns that operator; if given none, it returns `S.Zero`.
 
@@ -29,7 +29,7 @@ If given a single operator, `OperatorMul(*ops)` returns that operator; if given 
 
 `raw_terms` - Cartesian product of per-factor `getTerms()` sets (before combining into effective coefficients).
 
-`coefficients` - Dictionary of Grassmann-term coefficients for the product. Identical sub-terms vanish (Grassmann nilpotency). Distinct fermionic baryon blocks are sorted into a canonical order; the coefficient picks up $(-1)$ to the number of inversions in that permutation.
+`coefficients` - Dictionary of Grassmann-term coefficients for the product. Blocks are sorted into a canonical order, and swapping two blocks with $n_i$ and $n_j$ Grassmann fields contributes $(-1)^{n_i n_j}$: baryon blocks (3 quarks) anticommute and meson blocks (2 quarks) commute. A repeated fermionic block vanishes (Grassmann nilpotency); a repeated bosonic block is kept.
 
 ## Member Functions
 
@@ -42,5 +42,6 @@ If given a single operator, `OperatorMul(*ops)` returns that operator; if given 
 ## See also
 
 - [Multi-Baryon Operators](multi_baryon_operators)
+- [Tetraquark Operators](tetraquark_operators)
 - [`Operator`](Operator)
 - [`OperatorAdd`](OperatorAdd)

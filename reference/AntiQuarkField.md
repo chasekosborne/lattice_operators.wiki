@@ -24,3 +24,7 @@ A class method `create` is used to construct anti-quark fields; the `name` is su
 `rotate(self, element)` - Rotates the antiquark field with respect to a matrix element of $O_h^D$ using the conjugate (barred) spinor representation.
 
 `colorRotate(self, matrix)` - Mixes the color components of the antiquark field via left multiplication by `matrix`.
+
+## See also
+
+- [Tetraquark Operators](tetraquark_operators) — meson bilinears and $qq\bar{q}\bar{q}$ operators built from antiquark fields.

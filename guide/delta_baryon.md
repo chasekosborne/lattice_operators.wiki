@@ -104,6 +104,19 @@ op_rep.getLinearlyIndependentProjectedOperators(("G1g", "G1u", "Hg", "Hu"), irre
 
 Here, raw operators can be formatted and output into console using `print_projected_operators_raw()` with the same parameters as above.
 
+## Writing to HDF5
+
+The projected operators, with all partner rows, can be written in the OpPy layout used by the rest of the group:
+
+```python
+from operators.hdf5_output import write_projected_operators_h5
+
+write_projected_operators_h5(op_rep, ("G1g", "G1u", "Hg", "Hu"), "delta_baryon_operators.h5",
+                             irrep_matrices=irrep_accessor, mode="w")
+```
+
+The $\Delta^{++}$ ($uuu$) operators land under `/baryon_operators/S3+/<irrep>_<row>/SS_<n>`, identical to OpPy's output. See [Writing Operators to HDF5](hdf5_output).
+
 ## See also
 
 - [The Nucleon Baryon](nucleon_baryon)

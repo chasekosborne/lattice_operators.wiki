@@ -158,6 +158,9 @@ For a concrete worked example where this occurs, see [The Nucleon Baryon](nucleo
    \qquad \mu>1.
 ```
 
+> [!NOTE]
+> For unitary irrep tables $\Gamma_{\mu1}(R)^{*}=\Gamma_{1\mu}(R^{-1})$. The code uses the inverse form, which stays correct for the non-unitary $E_g$, $T_{2g}$ and $G_2$ tables. See [`getRowMixingProjectionMatrix`](OperatorRepresentation).
+
 6. **(Optional parity relation step)** obtain odd-parity partners from even-parity operators with the convention used in the chosen irrep tables.
 
 ### The `lattice_operators` pipeline

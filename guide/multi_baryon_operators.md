@@ -132,7 +132,7 @@ Because the total quark count is odd, tribaryons are fermionic: projection uses 
 
 - Use `use_generators=True` for large multi-hadron bases; representation matrices for non-generators are built from the little-group generators.
 - Hardcoded little-group tables are stored for a *reference* ray (e.g. $\mathbf{P}=(0,0,1)$ for $C_{4v}$). Accessors remap each element through `reference_element` so non-reference momenta such as $(1,0,0)$ work.
-- `OperatorMul` accepts three or more factors and applies the fermionic permutation sign when canonicalizing Grassmann coefficients.
+- `OperatorMul` accepts three or more factors and applies the permutation sign $(-1)^{n_i n_j}$ when canonicalizing Grassmann coefficients (baryon blocks anticommute; see [Tetraquark Operators](tetraquark_operators) for commuting meson blocks).
 - Sums of projected Dirac components that cannot be merged as a single SymPy expression are kept as [`OperatorAdd`](OperatorAdd).
 
 ## Summary

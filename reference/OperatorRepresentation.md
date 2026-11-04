@@ -45,14 +45,22 @@ class OperatorRepresentation:
 `getProjectionMatrix(self, irrep, row=1, irrep_matrices=None, use_generators=True)` - Returns the projector for irrep row `row` (1-based), using
 
 ```math
-P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*\,W_{ji}(R).
+P_{ij}^{(\Lambda,\lambda)} = \frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\lambda\lambda}(R^{-1})\,W_{ji}(R).
 ```
+
+For unitary tables $\Gamma(R^{-1})=\Gamma(R)^\dagger$, which gives the familiar $\Gamma^{(\Lambda)}_{\lambda\lambda}(R)^*$. The tabulated $E_g$, $T_{2g}$, $G_2$ and $C_{3v}$ $E$ matrices are not unitary, so the code always uses the exact inverse $\Gamma(R)^{-1}$, cached per irrep and element.
 > [!WARNING]
 > `irrep_matrices` is required, pass `getDiracPauliIrrepMatrices()`, `getDiracPauliIrrepAccessor()`, or a dict or callable `(irrep, element) -> Matrix`.
 
 For multi-row irreps (`d_\Lambda > 2`), the implementation may apply `complex=True` expansion so SymPy simplifies Wigner-matrix phases to rationals in the operator basis.
 
-`getRowMixingProjectionMatrix(self, irrep, target_row, source_row=1, irrep_matrices=None, use_generators=True)` - Row-mixing projector using off-diagonal irrep elements $\Gamma_{\mathrm{target},\mathrm{source}}(R)$ (partner-row / step (e) transport). For `G1g` / `G1u`, applies the internal row remap so paper row labels match the tabulated $2\times 2$ order.
+`getRowMixingProjectionMatrix(self, irrep, target_row, source_row=1, irrep_matrices=None, use_generators=True)` - Row-mixing projector (partner-row / step (e) transport)
+
+```math
+P^{(\Lambda,\mu\leftarrow\nu)}_{ij}=\frac{d_\Lambda}{g}\sum_R \Gamma^{(\Lambda)}_{\nu\mu}(R^{-1})\,W_{ji}(R),
+```
+
+so the resulting multiplet transforms exactly with the tabulated $\Gamma^{(\Lambda)}(R)$. The spin-1/2 doublet tables (`G1g`, `G1u`, and the moving-frame `G1` and `G`, listed in `TRANSPOSED_IRREP_TABLES`) are composed in the opposite order, so for them the indices are swapped and the multiplet transforms with $\Gamma^{(\Lambda)}(R)^T$.
 
 `getProjectionMatrices(self, irrep_matrices=None, use_generators=True)` - Returns projectors for all little-group irreps. For 1D irreps, values are matrices; for higher-dimensional irreps, values are `{row: projector}`.
 

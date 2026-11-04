@@ -52,7 +52,7 @@ TriBaryon(
 )
 ```
 
-API mirrors [`Dibaryon`](dibaryon): `basis`, `basis_labels`, `representation`, `little_group`, `little_group_contents`, `get_projection_matrix`, `get_projected_operators`, `print_projected_operators`.
+API mirrors [`Dibaryon`](dibaryon): `basis`, `basis_labels`, `representation`, `little_group`, `little_group_contents`, `get_projection_matrix`, `get_projected_operators`, `print_projected_operators`, `write_h5` (see [Writing Operators to HDF5](hdf5_output)).
 
 **Important difference:** `get_irrep_accessor()` returns `getDiracPauliIrrepAccessor()` (fermionic / double little group), not the bosonic accessor used for dibaryons.
 

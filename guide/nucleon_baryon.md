@@ -181,6 +181,17 @@ for i in range(P.rows):
 > [!NOTE]
 > `getModifiedInnerProductMatrix()` is still available as a diagnostic utility for the representation, but it is not used by the projection-selection routine.
 
+## Writing to HDF5
+
+```python
+from operators.hdf5_output import write_projected_operators_h5
+
+write_projected_operators_h5(op_rep, ("G1g", "G1u", "Hg", "Hu"), "nucleon_baryon_operators.h5",
+                             irrep_matrices=irrep_accessor, mode="w")
+```
+
+The nucleon ($uud$) operators land under OpPy's `Sigma1+` class, `/baryon_operators/Sigma1+/<irrep>_<row>/SS_<n>`. See [Writing Operators to HDF5](hdf5_output).
+
 ## See also
 
 - [The Delta++ Baryon](delta_baryon)

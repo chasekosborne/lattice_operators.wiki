@@ -12,6 +12,10 @@
   - [The H-Dibaryon at Rest](h_dibaryon_rest)
   - [The H-Dibaryon with Definite Momentum](h_dibaryon_moving)
   - [Three-Nucleon (ppn) Operators](three_nucleon)
+- [Tetraquark Operators](tetraquark_operators)
+  - [The Tcc+ Tetraquark at Rest](tcc_tetraquark_rest)
+  - [The Tcc+ Tetraquark with Definite Momentum](tcc_tetraquark_moving)
+- [Writing Operators to HDF5](hdf5_output)
 
 ## Reference
 - [`operators/grassmann.py`](grassmann)
@@ -31,6 +35,8 @@
   - [OperatorAdd](OperatorAdd)
 - [`operators/dibaryon.py`](dibaryon)
 - [`operators/tribaryon.py`](tribaryon)
+- [`operators/tetraquark.py`](tetraquark)
+- [`operators/hdf5_output.py`](hdf5_output_reference)
 - [`operators/cubic_rotations.py`](cubic_rotations)
   - [Angle](Angle)
   - [Axis](Axis)
