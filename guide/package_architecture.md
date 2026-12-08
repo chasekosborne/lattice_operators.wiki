@@ -7,26 +7,26 @@ The `operators` package is organized in layers, not as a flat list of hadronic s
 ```mermaid
 flowchart TB
   subgraph core [operators.core]
-    Q[QuarkField / Operator / OperatorRepresentation]
-    R[cubic rotations + spinor/bosonic irreps]
-    H5[hdf5_output MH/SS]
-    Mom[momentum shells / prune / write_h5]
+    Q[QuarkField / Operator]
+    R[cubic rotations + irreps]
+    H5[hdf5_output]
+    Mom[momentum / prune]
   end
 
   subgraph single [operators.single]
-    B[baryon: N, Λ, Ξ, …]
-    M[meson: π, ρ structures, …]
+    B[baryons]
+    M[mesons]
   end
 
   subgraph products [operators.products]
     TH[two_hadron]
     Dib[dibaryon]
     Tri[tribaryon]
-    Tet[tetraquark compact + MM]
+    Tet[tetraquark]
   end
 
   subgraph channels [operators.channels]
-    NP[nucleon_pion I=1/2]
+    NP[nucleon_pion]
   end
 
   B --> TH
