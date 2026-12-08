@@ -4,6 +4,9 @@ This package handles the construction of hadron and multi-hadron operators of de
 
 This page contains links to comprehensive guides on getting started, alongisde dictionary-style references to classes and their properties.
 
+## Architecture
+- [Package architecture](package_architecture) — layered layout (`core` / `single` / `products` / `channels`)
+
 ## Guides
 - [Constructing Single-Site Baryons at Rest](ss_baryons_at_rest)
   - [The Delta++ Baryon](delta_baryon)
@@ -21,11 +24,13 @@ This page contains links to comprehensive guides on getting started, alongisde d
 
 ## Reference
 #### Modules
-- [`operators/grassmann.py`](grassmann)
+See [Package architecture](package_architecture) for the layered layout.
+
+- [`operators/core/grassmann.py`](grassmann)
   - [GrassmannField](GrassmanField)
   - [GrassmannSymbol](GrassmannSymbol)
   - [GrassmannIndexed](GrassmannIndexed)
-- [`operators/operators.py`](operators)
+- [`operators/core/operators.py`](operators)
   - [QuarkField](QuarkField)
   - [AntiQuarkField](AntiQuarkField)
   - [ColorIdx](ColorIdx)
@@ -35,17 +40,17 @@ This page contains links to comprehensive guides on getting started, alongisde d
   - [Operator](Operator)
   - [OperatorMul](OperatorMul)
   - [OperatorAdd](OperatorAdd)
-- [`operators/dibaryon.py`](dibaryon)
-- [`operators/tribaryon.py`](tribaryon)
-- [`operators/tetraquark.py`](tetraquark)
-- [`operators/hdf5_output.py`](hdf5_output_reference)
-- [`operators/cubic_rotations.py`](cubic_rotations)
+- [`operators/products/dibaryon.py`](dibaryon)
+- [`operators/products/tribaryon.py`](tribaryon)
+- [`operators/products/tetraquark.py`](tetraquark)
+- [`operators/core/hdf5_output.py`](hdf5_output_reference)
+- [`operators/core/cubic_rotations.py`](cubic_rotations)
   - [Angle](Angle)
   - [Axis](Axis)
   - [CubicRotation](CubicRotation)
   - [Momentum](Momentum)
   - [LittleGroup](LittleGroup)
   - [SpinorRepresentation](SpinorRepresentation)
-- [`operators/tensors.py`](tensors)
+- [`operators/core/tensors.py`](tensors)
   - [GammaRep](GammaRep)
   - [Gamma](Gamma)
