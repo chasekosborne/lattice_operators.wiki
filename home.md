@@ -24,7 +24,7 @@ This page contains links to comprehensive guides on getting started, alongisde d
 
 ## Reference
 #### Modules
-See [Package architecture](package_architecture) for the layered layout.
+See [Package architecture](package_architecture) for the layout.
 
 - [`operators/core/grassmann.py`](grassmann)
   - [GrassmannField](GrassmanField)
