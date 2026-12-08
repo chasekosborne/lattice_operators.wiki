@@ -1,6 +1,6 @@
 # Package architecture
 
-The `operators` package is organized in **layers**, not as a flat list of hadronic states. Physics channels (Nπ, H-dibaryon, Tcc, …) are thin recipes on top of reusable single-hadron builders and product engines.
+The `operators` package is organized in layers, not as a flat list of hadronic states. Physics channels (Nπ, H-dibaryon, Tcc, …) are thin recipes on top of reusable single hadron builders and product engines.
 
 ## Layer diagram
 
@@ -51,11 +51,11 @@ flowchart TB
 
 Canonical modules of interest:
 
-- `operators/core/momentum.py` — `momentum_shell`, `momentum_shell_pairs`, `prune_to_independent_basis`, `write_h5`
-- `operators/single/baryon.py` — `baryon_field`, nucleon spinors, Dirac / LG rows
-- `operators/single/meson.py` — `meson_field`, pion builders, `MESON_GAMMAS`
-- `operators/products/two_hadron.py` — generic \(O_A(p_A)\,O_B(p_B)\) engine
-- `operators/channels/nucleon_pion.py` — Nπ \(I=\tfrac12\), \(I_3=+\tfrac12\)
+- `operators/core/momentum.py`: `momentum_shell`, `momentum_shell_pairs`, `prune_to_independent_basis`, `write_h5`
+- `operators/single/baryon.py`: `baryon_field`, nucleon spinors, Dirac / LG rows
+- `operators/single/meson.py`: `meson_field`, pion builders, `MESON_GAMMAS`
+- `operators/products/two_hadron.py`: generic \(O_A(p_A)\,O_B(p_B)\) engine
+- `operators/channels/nucleon_pion.py`: Nπ \(I=\tfrac12\), \(I_3=+\tfrac12\)
 
 ## Imports
 
@@ -72,9 +72,9 @@ from operators.products.dibaryon import Dibaryon
 from operators.channels.nucleon_pion import NucleonPion
 ```
 
-## How to add another two-hadron channel (e.g. ππ)
+## How to add another two hadron channel (e.g. ππ)
 
-1. Build or reuse single-hadron builders in `operators.single` (`momentum → list[Operator]`).
+1. Build or reuse single hadron builders in `operators.single` (`momentum → list[Operator]`).
 2. Supply CG / flavor channel weights as
    `(weight, builder_A, builder_B, label)`.
 3. Pass them into `TwoHadronProduct` (or `two_hadron_product_basis`) with total `P` and momentum shells.
