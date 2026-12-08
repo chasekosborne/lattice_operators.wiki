@@ -5,7 +5,7 @@ This package handles the construction of hadron and multi-hadron operators of de
 This page contains links to comprehensive guides on getting started, alongisde dictionary-style references to classes and their properties.
 
 ## Architecture
-- [Package architecture](package_architecture) — layered layout (`core` / `single` / `products` / `channels`)
+- [Package architecture](package_architecture)
 
 ## Guides
 - [Constructing Single-Site Baryons at Rest](ss_baryons_at_rest)
